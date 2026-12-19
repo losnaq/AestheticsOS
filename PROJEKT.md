@@ -20,6 +20,23 @@ Kun mig, før, under og efter træning.
 
 Artefaktet "Athlete OS" på claude.ai med visningerne Today, Lifts, Volume, Physique og Fuel. Det viser næste session i den faste rotation, dage siden hver muskelgruppe, anker-løft fra Hevy, physique-mål, morgenvægt og en månedsplan for 2027.
 
+## Visuel inspiration
+
+> Fra en skærmoptagelse, jeg delte 19. december 2026 (35 sek., filmet med telefon af en laptopskærm i et mørkt rum, skrå vinkel). Lyden er ikke gennemgået. Det er inspiration, ikke krav. Eksemplet er bygget til en triatlet, så indholdet skal oversættes til mine egne data.
+
+Det, jeg tager med:
+
+- **Overskriften er en dom med et tal.** Hver visning åbner med én sætning, der svarer på spørgsmålet, fx "Recovery is on track. Readiness is 57." eller "Protein hit. 217 of 195 g." Under den står en lille linje med kilde og kontekst.
+- **Én stor ring til det vigtigste tal**, med de rækker, der forklarer det, lige nedenunder.
+- **En kildeside.** Hver kilde har sit kort med seneste synk og hvad den er autoritet for, plus dækning de sidste 30 dage. Det passer med, at dækning og fremgang holdes adskilt.
+- **Planvisning.** Blokken som en tidslinje med en "nu"-markør, ugen som syv kolonner med dagen i dag fremhævet, og testede tal ved siden af.
+- **Brain-visning.** Noterne som et vidensnetværk, et panel med det, systemet husker (mål, regler, krop, kilder), og et felt, hvor jeg kan spørge.
+- **Træningsliste.** Seneste sessioner med kilde pr. session og en blok med udviklingen i anker-løftene.
+- **Kost.** Log med fri tekst, makroring og målbjælker.
+- **Udtryk.** Glaskort over et bjergfoto, smal ikonmenu til venstre og en temavælger (Glass, Calm, Editorial, Night, Kinetic).
+
+Det, jeg ikke tager med uden data til det: løbe- og cykelmål (FTP, race predictor, zoner) og søvn, HRV og stress, som kræver et ur, jeg ikke har koblet på.
+
 ## Krav
 
 _Udfyldes, når visionen er afklaret. Hvert krav skal kunne forstås og testes uden resten af dokumentet._
