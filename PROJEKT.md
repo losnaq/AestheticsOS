@@ -65,6 +65,9 @@ _Udfyldes, når visionen er afklaret. Hvert krav skal kunne forstås og testes u
 | 2026-12-19 | Datamodellen bygges med kilder som moduler, så cardio og kost kan tilføjes senere. | Inspirationen kræver mange kilder. Jeg vil kunne vokse ind i det uden at bygge om. |
 | 2026-12-19 | Today åbner med en ring: direkte arbejdssæt de sidste 7 dage, målt mod mit eget gennemsnit af de tre uger før. | Et tal, der kommer fra mine egne data og ikke fra et generisk mål. Finishers står som ukendt, fordi de ikke logges. |
 | 2026-12-19 | Ny Sources-visning: hver kilde er et modul med status og dækning (dage med data de sidste 30). Cardio og kost står som ikke forbundet. | Dækning er ikke fremgang. Nye kilder kan sættes på uden at bygge om. |
+| 2026-12-19 | Today får et Training partner-kort: hvad der skal prioriteres på næste dag og hvorfor, ud fra mine data. Knappen "Ask your partner" sender mine sidste 4 ugers Hevy-sessioner med noter, muskelstatistik og Brain-indsigter til Claude med krav om kun egne øvelser og ingen generiske råd. | Første prioritet i kommentar V21 (docs/feedback/kommentar-v21.md). Det er en assistent, ikke et program. |
+| 2026-12-19 | Dips og incline-pres tæller ½ sæt for front delts. | Datastrømmen skal være korrekt (V21, 2:12). |
+| 2026-12-19 | "Bagud" måles mod min egen normale pause pr. muskel (28 dage). Uden kendt pause er rytmen ukendt, ikke bagud. Snit for tidligere uger tæller kun uger, som dataene dækker. S-tier vises fra 75 % af normal pause, andre fra 100 %. Hvilke muskler der hører til pull, push og legs, udledes af mine egne sessioner. | Fund fra separat review. Ingen faste antagelser udefra. |
 | 2026-12-19 | Claude merger selv. Jeg godkender ikke noget i GitHub. | GitHub er dokumentation og backup, så intet går tabt, hvis en samtale løber løbsk. Beslutningerne træffes i samtalen. |
 
 ## Åbne spørgsmål
@@ -78,4 +81,4 @@ _Udfyldes, når visionen er afklaret. Hvert krav skal kunne forstås og testes u
 
 | Dato | Gennemgået version | Dom | Link til svar |
 |---|---|---|---|
-| | | | |
+| 2026-12-19 | Partner, front delts, rytme (artefakt-version 1797705774) | ikke godkendt ved første review: fast 7-dages fallback, S-tier altid med, snit delt med 3 uanset dækning, hardcodet dag-muskler, for brede regex, forældet svar. Alle rettet før udgivelse | i tråden |

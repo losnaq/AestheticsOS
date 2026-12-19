@@ -32,6 +32,19 @@ body.t-calm{--glass:rgba(28,36,48,.42);--line:rgba(255,255,255,.12)}body.t-calm 
 .ring .rv{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
 .ring .rv b{font:600 50px "Inter Tight",Inter,sans-serif;line-height:1}
 .ring .rv small{color:var(--mute);font-size:12px;margin-top:4px}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px}
+@media(max-width:980px){.pgrid{grid-template-columns:minmax(0,1fr)}.pask{border-left:0!important;padding-left:0!important}}
+.pcall{font:600 24px/1.2 "Inter Tight",Inter,sans-serif;margin-bottom:12px}
+.pcall span{color:var(--mute);font-weight:500}
+.due{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}
+.due .tb{font:700 13px "Inter Tight",Inter,sans-serif;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.07)}
+.due .tb.S{background:var(--warm);color:#1a1206}.due .tb.A{background:rgba(242,180,107,.35)}
+.due b{font-weight:600}.due .why{display:block;color:var(--mute);font-size:13px}
+.due .d{font:600 20px "Inter Tight",Inter,sans-serif;color:var(--warm);text-align:right}
+.pask{border-left:1px solid var(--line);padding-left:24px}
+.pans h3{font:600 19px/1.3 "Inter Tight",Inter,sans-serif;margin:0 0 8px}
+.pi{padding:9px 0;border-top:1px solid var(--line)}.pi b{display:block;font-weight:600}.pi span{color:var(--mute);font-size:13.5px}
+.hm .od{color:var(--warm)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -46,7 +59,7 @@ nav{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-
 nav a{width:52px;min-height:52px;border-radius:14px;display:grid;place-items:center;color:var(--mute);text-decoration:none;font-size:10.5px;text-align:center;gap:2px;padding:6px 2px}
 nav a svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7}
 nav a[aria-current]{background:rgba(127,184,255,.16);color:var(--ink)}
-main{padding:26px clamp(16px,3vw,40px) 60px;max-width:1280px;width:100%}
+main{padding:26px clamp(16px,3vw,40px) 60px;max-width:1680px;width:100%}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:22px}
 .kick{font-size:13px;color:var(--mute);margin-bottom:6px}
 .sub{color:var(--mute);font-size:13.5px;margin-top:8px}
@@ -75,11 +88,14 @@ section[data-v]{display:none}section[data-v].on{display:block}
 <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d6b7d"/><stop offset="1" stop-color="#121820"/></linearGradient>
 <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3442"/><stop offset="1" stop-color="#07090d"/></linearGradient>
 </defs>
-<rect width="1600" height="1000" fill="url(#g1)"/>
+<radialGradient id="sun" cx=".64" cy=".66" r=".55"><stop offset="0" stop-color="#f3c79a" stop-opacity=".5"/><stop offset=".45" stop-color="#c58d73" stop-opacity=".14"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa6b8" stop-opacity="0"/><stop offset=".5" stop-color="#9aa6b8" stop-opacity=".22"/><stop offset="1" stop-color="#9aa6b8" stop-opacity="0"/></linearGradient>
+<rect width="1600" height="1000" fill="url(#g1)"/><rect width="1600" height="1000" fill="url(#sun)"/>
 <g fill="#fff" opacity=".55"><circle cx="210" cy="120" r="1.2"/><circle cx="480" cy="70" r="1"/><circle cx="760" cy="160" r="1.3"/><circle cx="1040" cy="90" r="1"/><circle cx="1320" cy="140" r="1.2"/><circle cx="1480" cy="60" r="1"/><circle cx="640" cy="40" r=".9"/><circle cx="900" cy="230" r=".8"/><circle cx="1200" cy="250" r=".9"/><circle cx="330" cy="260" r=".8"/></g>
 <path d="M0 640 L140 590 L260 610 L400 520 L520 560 L640 470 L760 520 L900 440 L1040 500 L1180 430 L1320 490 L1460 450 L1600 520 V1000 H0Z" fill="#7c8596" opacity=".45"/>
 <path d="M0 700 L180 560 L300 620 L470 430 L560 500 L700 330 L790 420 L880 360 L1010 470 L1130 380 L1260 520 L1400 450 L1600 600 V1000 H0Z" fill="url(#g2)"/>
 <path d="M700 330 L745 380 L720 378 L760 420 L700 395 L670 370Z M470 430 L505 470 L480 465 L515 505 L455 470Z M1130 380 L1170 420 L1150 418 L1185 455 L1120 415Z" fill="#c8d2de" opacity=".55"/>
+<rect y="600" width="1600" height="220" fill="url(#mist)"/>
 <path d="M0 820 L220 700 L380 760 L560 650 L760 760 L950 670 L1150 770 L1350 690 L1600 780 V1000 H0Z" fill="url(#g3)"/>
 <rect y="0" width="1600" height="1000" fill="#05080d" opacity=".25"/>
 </svg>
@@ -125,13 +141,16 @@ section[data-v]{display:none}section[data-v].on{display:block}
 <div><div class="kick" id="tDate"></div><h1 id="tHead"><b>Loading.</b></h1><div class="sub" id="tSub"></div></div>
 </div>
 <div class="grid">
-<div class="card s4"><h2>This week <em>direct sets · 7 days</em></h2><div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="rb"/><circle cx="60" cy="60" r="50" class="rf" id="ringF"/></svg><div class="rv"><b id="ringV">-</b><small id="ringL">direct sets</small></div></div><div id="ringRows"></div><p class="small" style="margin:10px 0 0">The ring fills against your own average of the three weeks before. Not a target from anywhere else.</p></div>
+<div class="card s12 partner"><h2>Training partner <em>from Hevy · your notes · Brain</em></h2>
+<div class="pgrid"><div><div class="pcall" id="pCall">-</div><div id="pDue"></div><div class="small" id="pOther" style="margin-top:10px"></div></div>
+<div class="pask"><div id="pAns"><p class="small">Ask for a call on the next session. It reads your last four weeks in Hevy, your session notes and your Brain insights, and nothing else. The rotation is the frame, your body has the last word.</p></div><button class="btn" id="pBtn" style="margin-top:12px">Ask your partner</button></div></div></div>
+<div class="card s4"><h2>This week <em>direct sets · 7 days</em></h2><div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="rb"/><circle cx="60" cy="60" r="50" class="rf" id="ringF"/></svg><div class="rv"><b id="ringV">-</b><small id="ringL">direct sets</small></div></div><div id="ringRows"></div><p class="small" style="margin:10px 0 0">The ring fills against your own average of the weeks before that the data fully covers (? = not covered). Not a target from anywhere else.</p></div>
 <div class="card s8"><h2>Rotation <em>pull · rest · push · legs · rest</em></h2><div class="rot" id="rot"></div><p class="small" style="margin:14px 0 0">Rest days go where you need them, not on a schedule. The order is the frame.</p>
 <h2 style="margin:22px 0 4px">The two rules</h2>
 <div class="rule"><b>Back first.</b><span class="small">The cycle starts with pull.</span></div>
 <div class="rule"><b>Rest between back and chest.</b><span class="small">Preferably. Everything else is decided by how fresh you feel.</span></div>
 </div>
-<div class="card s6"><h2>Rhythm <em>last 14 days · today on the right</em></h2><div id="mgs"></div><p class="small" style="margin:10px 0 0">The gaps between the marks are your days between stimuli. Nothing to hit - just how it actually fell. Tap a muscle to open it.</p></div>
+<div class="card s6"><h2>Rhythm <em>most overdue first · 14 days</em></h2><div id="mgs"></div><p class="small" style="margin:10px 0 0">Sorted against your own usual gap per muscle over the last 28 days. Orange means longer than usual. Front delts count half from dips and incline work. Tap a muscle to open it.</p></div>
 <div class="card s6"><h2>Last sessions <em>from Hevy</em></h2><div id="last"></div></div>
 </div>
 </section>
@@ -401,8 +420,8 @@ const MAP=[
 [/neck/i,{'Neck':1}],
 [/curl/i,{'Biceps':1}],
 [/crossover/i,{'Upper chest':1}],
-[/incline|kettlebell push/i,{'Upper chest':1,'Triceps':.5}],
-[/dip/i,{'Chest':1,'Triceps':.5}],
+[/incline.*(press|bench)|smith.*incline|kettlebell push/i,{'Upper chest':1,'Triceps':.5,'Front delts':.5}],
+[/\bdips?\b/i,{'Chest':1,'Triceps':.5,'Front delts':.5}],
 [/fly|pec dec|chest press/i,{'Chest':1}],
 [/behind the neck press|overhead press|shoulder press|\bohp/i,{'Front delts':1,'Side delts':.5,'Triceps':.5}],
 [/lateral raise/i,{'Side delts':1}],
@@ -455,20 +474,63 @@ return '<div class="step '+cls+'"><b>'+name[k]+'</b><small>'+lbl+'&nbsp;</small>
 /* days since per group */
 const C=contribs();
 const dirW=(a,b)=>MUS.reduce((s,m)=>s+vol(m,a,b,C).dir,0);
-const cur=dirW(0,6);const prev=[1,2,3].map(i=>dirW(i*7,i*7+6));const hasPrev=prev.some(x=>x>0);const avg=hasPrev?prev.reduce((a,b)=>a+b,0)/3:0;
+const cur=dirW(0,6);const prev=[1,2,3].map(i=>dirW(i*7,i*7+6));const cw=coveredWeeks();const hasPrev=cw.length>0;const avg=hasPrev?cw.reduce((a,i)=>a+prev[i-1],0)/cw.length:0;
 const frac=avg?Math.min(1,cur/avg):0;
 $('ringF').style.strokeDashoffset=String(314.16*(1-frac));
 $('ringV').textContent=fmtN(cur);$('ringL').textContent=avg?'of '+fmtN(Math.round(avg))+' avg':'direct sets';
 const sess=W.filter(w=>{const a=daysAgo(w.d);return a>=0&&a<=6}).length;
 const sT=TIERS[0][1].reduce((s,m)=>s+vol(m,0,6,C).dir,0);
-$('ringRows').innerHTML=[['Sessions',String(sess)],['S-tier direct sets',fmtN(sT)],['Prior 3 weeks, newest first',hasPrev?prev.map(fmtN).join(' · '):'unknown'],['Finishers','not logged · unknown']].map(([a,b])=>'<div class="row"><span class="small">'+a+'</span><b>'+esc(b)+'</b></div>').join('');
+$('ringRows').innerHTML=[['Sessions',String(sess)],['S-tier direct sets',fmtN(sT)],['Prior 3 weeks, newest first',prev.map((x,i)=>cw.includes(i+1)?fmtN(x):'?').join(' · ')],['Finishers','not logged · unknown']].map(([a,b])=>'<div class="row"><span class="small">'+a+'</span><b>'+esc(b)+'</b></div>').join('');
 const lead=ago===0?name[lastK]+' done.':name[nextTrain]+' is next.';
 $('tHead').innerHTML='<b>'+esc(lead)+'</b> <span>'+fmtN(cur)+' direct sets this week.</span>';
 $('tSub').textContent=(ago===0?name[nextTrain]+' is next. ':isRestToday?'Or rest, if you need it. ':'Go when you feel fresh. ')+$('tSub').textContent;
-$('mgs').innerHTML=TIERS.slice(0,5).flatMap(t=>t[1]).map(m=>{const dm=dayMap(m,14,C);const last=C.filter(c=>c.m===m&&c.w===1).map(c=>daysAgo(c.d)).sort((a,b)=>a-b)[0];
-return '<a class="hm" href="#m-'+slug(m)+'"><span>'+m+'</span><div class="cells">'+dm.map(cell).join('')+'</div><span class="small" style="text-align:right">'+(last===undefined?'-':last===0?'today':last+' d')+'</span></a>'}).join('');
+const ST=mStats(C);const stOf=m=>ST.find(x=>x.m===m);
+const RM=TIERS.slice(0,5).flatMap(t=>t[1]).map(stOf).sort((a,b)=>(b.due??-1)-(a.due??-1));
+$('mgs').innerHTML=RM.map(x=>{const m=x.m;const dm=dayMap(m,14,C);const od=x.due!==null&&x.due>=1.2;
+return '<a class="hm" href="#m-'+slug(m)+'"><span>'+m+'</span><div class="cells">'+dm.map(cell).join('')+'</div><span class="small'+(od?' od':'')+'" style="text-align:right;white-space:nowrap">'+(x.since===null?'-':x.since===0?'today':x.since+' d')+(x.usual?' / '+x.usual:' / ?')+'</span></a>'}).join('');
+renderPartner(nextTrain,ST,name,C);
 $('last').innerHTML=W.slice(0,5).map(w=>'<div class="sess"><b>'+esc(w.t)+'</b> <span class="small">· '+esc(fmtD(w.d))+'</span><div>'+w.x.slice(0,4).map(e=>esc(e[0].replace(/\s*\(.*?\)/g,''))).join(' · ')+(w.x.length>4?' · +'+(w.x.length-4):'')+'</div></div>').join('');
 }
+
+/* ---------- PARTNER ---------- */
+const FIT={pull:['Lats','Mid-back','Rear delts','Biceps','Side delts','Traps'],push:['Upper chest','Chest','Front delts','Triceps','Side delts'],legs:['Quads','Hamstrings','Glutes','Calves','Erectors','Adductors','Side delts']};
+const TR={S:0,A:1,B:2,C:3,D:4,'':5};
+/* weeks back (1-3) that the loaded data fully covers; a week without coverage is unknown, not zero */
+function coveredWeeks(){const old=Math.max(...W.map(w=>daysAgo(w.d)));return [1,2,3].filter(i=>old>=i*7+6)}
+function ownAvg(f){const wk=coveredWeeks();return wk.length?wk.reduce((a,i)=>a+f(i*7,i*7+6),0)/wk.length:null}
+function mStats(C){return MUS.map(m=>{const dir=C.filter(c=>c.m===m&&c.w===1&&daysAgo(c.d)>=0);
+const days=[...new Set(dir.filter(c=>daysAgo(c.d)<=27).map(c=>c.d))].sort();
+const since=dir.length?Math.min(...dir.map(c=>daysAgo(c.d))):null;
+const gaps=days.slice(1).map((d,i)=>Math.round((parseD(d)-parseD(days[i]))/864e5));
+const usual=gaps.length?Math.max(1,Math.round(gaps.reduce((a,b)=>a+b,0)/gaps.length)):null;
+const w7=vol(m,0,6,C).t;const avg=ownAvg((a,b)=>vol(m,a,b,C).t);
+const sec=C.filter(c=>c.m===m&&c.w<1&&daysAgo(c.d)>=0);const sinceSec=sec.length?Math.min(...sec.map(c=>daysAgo(c.d))):null;
+const due=(since===null||!usual)?null:since/usual;return {m,tier:tierOf(m),since,sinceSec,usual,w7,avg,due}})}
+/* which muscles get direct work on each kind of day, from your own sessions in the last 28 days */
+function fitFrom(C){const f={pull:new Set(),push:new Set(),legs:new Set()};W.forEach(w=>{const a=daysAgo(w.d);const k=kind(w);if(a<0||a>27||!f[k])return;C.forEach(c=>{if(c.d===w.d&&c.t===w.t&&c.w===1)f[k].add(c.m)})});return {pull:[...f.pull],push:[...f.push],legs:[...f.legs]}}
+const whyOf=x=>(x.tier==='S'?'S tier · ':'')+(x.since===null?'no direct sets in the loaded data':(x.since+' d since direct work'+(x.usual?' · you usually go '+x.usual:' · usual gap unknown')))+(x.sinceSec!==null&&(x.since===null||x.sinceSec<x.since)?' · '+x.sinceSec+' d since secondary':'')+(x.avg!==null&&x.avg>0?' · '+fmtN(x.w7)+' sets this week vs '+fmtN(Math.round(x.avg*10)/10)+' usual':'');
+let PNEXT='pull',PST=[];
+function renderPartner(next,ST,name,C){PNEXT=next;PST=ST;
+const FD=fitFrom(C);const fit=(FD[next]&&FD[next].length?FD[next]:FIT[next])||[];
+const cand=ST.filter(x=>fit.includes(x.m)&&(x.since===null?TR[x.tier]<=1:((x.due!==null&&x.due>=(x.tier==='S'?.75:1))||(x.avg&&x.w7<x.avg*.6)))).sort((a,b)=>TR[a.tier]-TR[b.tier]||(b.due??9)-(a.due??9)).slice(0,4);
+$('pCall').innerHTML=cand.length?'<b>'+esc(name[next])+'</b> <span>is next. Bring in '+esc(cand.slice(0,2).map(x=>x.m.toLowerCase()).join(' and '))+'.</span>':'<b>'+esc(name[next])+'</b> <span>is next. Nothing that fits it is behind your usual rhythm.</span>';
+$('pDue').innerHTML=cand.map(x=>'<a class="due" href="#m-'+slug(x.m)+'"><span class="tb '+x.tier+'">'+(x.tier||'·')+'</span><span><b>'+esc(x.m)+'</b><span class="why">'+esc(whyOf(x))+'</span></span><span class="d">'+(x.since===null?'?':x.since+'d')+'</span></a>').join('');
+const other=ST.filter(x=>!fit.includes(x.m)&&TR[x.tier]<=1&&x.due!==null&&x.due>=1.2).sort((a,b)=>b.due-a.due);
+$('pOther').textContent=other.length?'Also behind, for another day: '+other.map(x=>x.m.toLowerCase()+' ('+x.since+' d'+(x.usual?', usually '+x.usual:'')+')').join(', ')+'.':'';}
+function partnerData(){const recent=W.filter(w=>{const a=daysAgo(w.d);return a>=0&&a<=27}).sort((a,b)=>a.d.localeCompare(b.d));
+return {naeste_dag_i_rotationen:PNEXT,sessioner:recent.map(w=>({dato:w.d,titel:w.t,oevelser:w.x.map(e=>({navn:e[0],saet:e[1].map(s=>(s[0]?s[0]+'kg':'bw')+'x'+s[1]).join(', '),note:e[2]||undefined}))})),
+muskler:PST.map(x=>({muskel:x.m,tier:x.tier||'-',dage_siden_direkte:x.since,dage_siden_sekundaert:x.sinceSec,normal_pause:x.usual??'ukendt',saet_7d:x.w7,snit_tidligere_uger:x.avg===null?'ukendt':Math.round(x.avg*10)/10})),
+indsigter:(typeof INS!=='undefined'?INS:[]).slice().sort((a,b)=>String(b.d).localeCompare(String(a.d))).slice(0,50).map(i=>({dato:i.d,tekst:i.text}))}}
+function showPartner(v,at,next){if(!v||!v.overskrift)return;const pts=Array.isArray(v.punkter)?v.punkter:[];const stale=next&&next!==PNEXT;
+$('pAns').innerHTML=(stale?'<p class="small" style="color:var(--warm);margin:0 0 6px">From an earlier call for a '+esc(next)+' day. Ask again for '+esc(PNEXT)+'.</p>':'')+'<div class="pans"><h3>'+esc(v.overskrift)+'</h3>'+pts.map(p=>'<div class="pi"><b>'+esc(p.hvad)+'</b><span>'+esc(p.hvorfor)+'</span></div>').join('')+(v.obs?'<p class="small" style="margin:10px 0 0">'+esc(v.obs)+'</p>':'')+(at?'<p class="small" style="margin:8px 0 0;color:var(--dim)">'+esc(new Date(at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))+'</p>':'')+'</div>';}
+let pDb=null;
+$('pBtn').addEventListener('click',async()=>{const sample=await window.claude?.use?.('sample');if(!sample){$('pAns').innerHTML='<p class="small">Your partner needs the page opened on claude.ai.</p>';return}
+const b=$('pBtn');b.disabled=true;b.textContent='Thinking…';
+const prompt='Du er Js træningspartner i Aesthetic OS. Han træner bodybuilding for æstetik. Du må KUN bygge på dataene herunder: hans Hevy-sessioner de sidste 4 uger (med hans egne noter), muskelstatistik udledt af dem og hans egne indsigter fra Brain. Ingen generiske træningsråd, ingen viden udefra.\nRotationen (pull, rest, push, legs, rest) er en ramme, ikke et program. Han afgør selv ud fra kroppen, om han træner. Næste dag i rotationen er: '+PNEXT+'.\nGiv din anbefaling til næste session: hvilke muskler der skal prioriteres, hvilke af HANS øvelser (kun øvelser der står i dataene) og hvorfor. Henvis til konkrete datoer, sæt, tal og noter. Finishers efter bendage logges ikke, så manglende data er ukendt, ikke nul. Kan noget ikke vides, så skriv ukendt.\nSkriv på dansk, kort og direkte, i du-form. Ingen tankestreger, brug "-".\nData (JSON):\n'+JSON.stringify(partnerData())+'\n\nReturnér JSON: {"overskrift":"én sætning med dommen for næste session","punkter":[{"hvad":"kort handling","hvorfor":"begrundelse med data"}],"obs":"én sætning om noget i noterne eller indsigterne han bør holde øje med, eller tom streng"}. 3-5 punkter.';
+try{const v=await sample.json(prompt,{modelTier:'default'});const at=new Date().toISOString();showPartner(v,at,PNEXT);if(pDb)pDb.doc('partner/last').set({v,at,next:PNEXT}).catch(()=>{});}
+catch(e){$('pAns').innerHTML='<p class="small">'+(e&&e.code==='rate_limited'?'Too many requests right now - try again in a bit.':'Could not get a call right now.')+'</p>'}
+finally{b.disabled=false;b.textContent='Ask again'}});
+(async()=>{try{pDb=await window.claude?.use?.('db')}catch(e){}if(!pDb)return;pDb.doc('partner/last').onSnapshot(d=>{const x=d&&d.data&&d.data();if(x&&x.v)showPartner(x.v,x.at,x.next)},()=>{})})();
 
 /* ---------- LIFTS ---------- */
 const LIFTS=[
