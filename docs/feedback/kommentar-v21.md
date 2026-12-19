@@ -35,7 +35,7 @@ KOMMENTAR V1 (samme dag) havde intet lydspor (-91 dB hele vejen) og er ikke tran
 | 25 | 4:18 | Kan blive en holistisk app som Athlete OS, men meget mere med bodybuilding i tankerne | Vision i PROJEKT.md | gjort |
 | 26 | 4:37 | Maden, men jeg tracker ikke min mad | Ingen kostvisning nu | gjort |
 | 27 | 4:44 | Det første jeg vil lave er den sofistikerede træningspartner | Prioritet 1 | gjort |
-| 28 | 4:52 | Brain-noterne i videoen: aner ikke hvad det viser, men det er fucking fedt. Utydeligt. Vil have sådan noget | Brain som stjernekort, men læsbart | næste |
+| 28 | 4:52 | Brain-noterne i videoen: aner ikke hvad det viser, men det er fucking fedt. Utydeligt. Vil have sådan noget | Brain som stjernekort, men læsbart | gjort |
 | 29 | 5:10 | Datakilder, det har vi snakket om | Ingen ny handling | - |
 | - | (skærm) | Siden fylder kun ca. halvdelen af den brede skærm | Bredere layout | gjort |
 
