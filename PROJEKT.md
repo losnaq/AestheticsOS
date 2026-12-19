@@ -1,10 +1,14 @@
-# Athlete OS
+# Aesthetic OS
 
 > Foreløbig (19. december 2026). Visionen for dashboardet er ikke på plads endnu, så både mål, krav og selve strukturen her kan ændre sig.
 
 ## Mål
 
 Et personligt værktøj, der hjælper mig med at træffe den beslutning, jeg står med lige nu: hvad dagens session eller den næste blok skal prioritere for at flytte mig mod den fysik, jeg arbejder hen imod. Det skal bygge på mine egne data, ikke på generiske råd.
+
+## Vision
+
+Det overordnede billede som i inspirationen nedenfor: en samlet oversigt over, hvordan min krop og træning udvikler sig, med det samme udtryk og den samme følelse. Men det er bygget til æstetik og fysik i stedet for udholdenhed. Lige nu er Hevy den eneste kilde, jeg kan tracke efter, så første version bygger kun på styrketræning. Strukturen skal have plads til, at cardio, kost og andre kilder kan kobles på senere, uden at noget skal bygges om.
 
 ## Brugere
 
@@ -56,11 +60,14 @@ _Udfyldes, når visionen er afklaret. Hvert krav skal kunne forstås og testes u
 | 2026-12-19 | Godkendte beslutninger om struktur og datamodel skrives her og låses. | Så de ikke bliver diskuteret forfra. |
 | 2026-12-19 | Før der bygges videre, testes OS'et mod to rigtige uger fra Hevy, hvor jeg ved, hvad der skete. | Hvis det ikke ville have sagt det samme som mig, er modellen forkert. |
 | 2026-12-19 | Styringsfilerne er slanket til ét værktøj og ét menneske. FORSØG.md er fjernet, og separat review bruges kun ved større ændringer. | Opsætningen med flere agenter og board var for tung til et personligt dashboard. Kan ændres igen, hvis projektet kræver det. |
+| 2026-12-19 | Projektet hedder Aesthetic OS, ikke Athlete OS. | Målet er æstetik og fysik, ikke en atlet-præstation. |
+| 2026-12-19 | Hevy er den eneste datakilde, der trackes efter i første version. | Det er det eneste, jeg har data fra nu. Visningerne skal vise ukendt frem for at gætte, hvor data mangler. |
+| 2026-12-19 | Datamodellen bygges med kilder som moduler, så cardio og kost kan tilføjes senere. | Inspirationen kræver mange kilder. Jeg vil kunne vokse ind i det uden at bygge om. |
 | 2026-12-19 | Claude merger selv. Jeg godkender ikke noget i GitHub. | GitHub er dokumentation og backup, så intet går tabt, hvis en samtale løber løbsk. Beslutningerne træffes i samtalen. |
 
 ## Åbne spørgsmål
 
-- Hvad er den store vision for dashboardet, og hvad skal ændres i den nuværende version for at nå den?
+- Hvilke visioner fra inspirationen kan laves med Hevy alene, og hvad venter på nye kilder?
 - Hvad betyder "fremgang" konkret for mig, og hvordan skal det måles?
 - Hvilke to Hevy-uger skal bruges til modeksempel-testen?
 - Skal koden flyttes fra artefaktet ind i dette repo, eller skal repoet kun være beslutningsgrundlaget?
