@@ -39,6 +39,7 @@ _Udfyldes, når visionen er afklaret. Hvert krav skal kunne forstås og testes u
 | 2026-12-19 | Godkendte beslutninger om struktur og datamodel skrives her og låses. | Så de ikke bliver diskuteret forfra. |
 | 2026-12-19 | Før der bygges videre, testes OS'et mod to rigtige uger fra Hevy, hvor jeg ved, hvad der skete. | Hvis det ikke ville have sagt det samme som mig, er modellen forkert. |
 | 2026-12-19 | Styringsfilerne er slanket til ét værktøj og ét menneske. FORSØG.md er fjernet, og separat review bruges kun ved større ændringer. | Opsætningen med flere agenter og board var for tung til et personligt dashboard. Kan ændres igen, hvis projektet kræver det. |
+| 2026-12-19 | Claude merger selv. Jeg godkender ikke noget i GitHub. | GitHub er dokumentation og backup, så intet går tabt, hvis en samtale løber løbsk. Beslutningerne træffes i samtalen. |
 
 ## Åbne spørgsmål
 
