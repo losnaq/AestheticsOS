@@ -75,6 +75,7 @@ _Udfyldes, når visionen er afklaret. Hvert krav skal kunne forstås og testes u
 | 2026-12-19 | Volume er en rapport: data, analyse, diskussion og konklusion. Diskussion og konklusion skrives automatisk af Claude og gemmes, til der kommer nye data. | Som en eksamensrapport. Konklusionen er anbefalingerne. |
 | 2026-12-19 | Lifts viser linjegrafer pr. løft. Udvikling måles kun på samme øvelse (ikke på tværs af maskiner), og overskriften kræver mindst 3 sessioner. | Forskellige lægøvelser blev sammenlignet og gav et falsk "40 → 110 kg på 9 dage". |
 | 2026-12-19 | Brain finder selv nøglefund. Ingen Distil-knapper. | For svært at arbejde med selv. |
+| 2026-12-19 | Kropsfiguren tegnes med muskelformer og navn plus antal sæt ved hver muskel. Tryk eller hover på en muskel fremhæver den samme muskel i figuren og i listen. | Klumpede ovaler uden navne var svære at aflæse, især på mobil. |
 | 2026-12-19 | Claude merger selv. Jeg godkender ikke noget i GitHub. | GitHub er dokumentation og backup, så intet går tabt, hvis en samtale løber løbsk. Beslutningerne træffes i samtalen. |
 
 ## Åbne spørgsmål
@@ -83,6 +84,7 @@ _Udfyldes, når visionen er afklaret. Hvert krav skal kunne forstås og testes u
 - Hvad betyder "fremgang" konkret for mig, og hvordan skal det måles?
 - Hvilke to Hevy-uger skal bruges til modeksempel-testen?
 - Skal koden flyttes fra artefaktet ind i dette repo, eller skal repoet kun være beslutningsgrundlaget?
+- Hvor meget Hevy-historik skal OS'et bruge? I dag henter siden de 30 nyeste sessioner live (3 sider à 10) oven på et indbygget udtræk fra 27. november. Det giver kun få uger at sammenligne med, og kropsfiguren og "dit normale" bliver først gode med mere data. Mulighed: hente flere sider bagud én gang og gemme historikken i artefaktets database. (19. dec: "Idéen er her, den skal bare have langt mere data, før den virker rigtig godt.")
 
 ## Separat review
 

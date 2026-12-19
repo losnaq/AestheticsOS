@@ -51,12 +51,20 @@ body.t-calm{--glass:rgba(28,36,48,.42);--line:rgba(255,255,255,.12)}body.t-calm 
 .oe{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-top:1px solid var(--line)}
 .oe b{font:600 16px "Inter Tight",Inter,sans-serif}.oe .sx{font:600 15px "Inter Tight",Inter,sans-serif;color:var(--warm);white-space:nowrap}
 .oe span.small{grid-column:1/-1}
-.bmap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:center}
+.bmap{display:flex;flex-direction:column;gap:12px}
+.bfigs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.bfig{flex:1 1 210px;max-width:380px}
 .bmap svg{width:100%;height:auto;display:block}
-.bmap svg [data-m]{cursor:pointer;transition:opacity .15s}.bmap svg [data-m]:hover{opacity:.75}
-.bleg .hbar{grid-template-columns:96px minmax(0,1fr) 34px;padding:3px 0;font-size:13.5px}
+.bmap svg [data-m]{cursor:pointer;transition:opacity .15s}.bmap svg circle{pointer-events:none}
+.bmap.focus [data-m]:not(.hi){opacity:.18}
+.bmap svg path.hi{stroke:#fff;stroke-width:.9}
+.bmap .hbar.hi{background:rgba(255,255,255,.06);border-radius:8px}
+.bscale{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim);flex-wrap:wrap}
+.bscale i{display:block;width:90px;height:6px;border-radius:6px;background:linear-gradient(90deg,rgba(255,176,112,.35),rgba(255,90,50,1))}
+.bscale em{font-style:normal;margin-left:auto}
+.bleg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));column-gap:22px}
+.bleg .hbar{grid-template-columns:96px minmax(0,1fr) 34px;padding:3px 4px;font-size:13.5px}
 .bleg .bar span{background:linear-gradient(90deg,#f2b46b,#ff8a5c)}
-@media(max-width:640px){.bmap{grid-template-columns:minmax(0,1fr)}}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
 .cal .dh{font-size:11px;color:var(--dim);text-align:center}
 .cal .dc{min-height:58px;border-radius:10px;background:rgba(255,255,255,.035);border:1px solid transparent;padding:5px 6px;font-size:11px;line-height:1.25;overflow:hidden}
@@ -593,21 +601,62 @@ $('pBtn').addEventListener('click',()=>{PRUN=null;askPartner()});
 (async()=>{try{pDb=await window.claude?.use?.('db')}catch(e){}if(!pDb)return;let first=true;pDb.doc('partner/last').onSnapshot(d=>{const x=d&&d.data&&d.data();if(x&&x.v){PLAST=x;showPartner(x.v,x.at,x.next)}if(first){first=false;if(PLIVE)autoPartner()}},()=>{})})();
 
 /* ---------- BODY MAP ---------- */
-const BODY={front:[['Neck','rect',45,23,10,7],['Traps','poly','36,31 45,26 45,31 40,33'],['Traps','poly','64,31 55,26 55,31 60,33'],['Side delts','ell',27,38,4.2,7],['Side delts','ell',73,38,4.2,7],['Front delts','ell',33,36,5.5,6],['Front delts','ell',67,36,5.5,6],['Upper chest','ell',43.5,37.5,6.5,3.6],['Upper chest','ell',56.5,37.5,6.5,3.6],['Chest','ell',43.5,45,7.5,4.8],['Chest','ell',56.5,45,7.5,4.8],['Biceps','ell',27,52,4.3,9],['Biceps','ell',73,52,4.3,9],['Quads','ell',42,100,7,18],['Quads','ell',58,100,7,18],['Adductors','ell',47.5,91,2.6,10],['Adductors','ell',52.5,91,2.6,10],['Calves','ell',41,139,4.3,12],['Calves','ell',59,139,4.3,12]],
-back:[['Traps','poly','40,27 60,27 57,41 50,45 43,41'],['Rear delts','ell',33,37,5.5,5.5],['Rear delts','ell',67,37,5.5,5.5],['Side delts','ell',27,38,4.2,7],['Side delts','ell',73,38,4.2,7],['Mid-back','ell',50,49,6.5,5],['Lats','ell',39,55,6,12],['Lats','ell',61,55,6,12],['Erectors','rect',46.5,55,7,20],['Triceps','ell',27,52,4.3,9],['Triceps','ell',73,52,4.3,9],['Glutes','ell',43,84,7,7],['Glutes','ell',57,84,7,7],['Hamstrings','ell',42,106,6.5,15],['Hamstrings','ell',58,106,6.5,15],['Calves','ell',41,137,5,12],['Calves','ell',59,137,5,12]]};
-const SIL='<circle cx="50" cy="13" r="9"/><rect x="31" y="28" width="38" height="50" rx="12"/><rect x="34" y="72" width="32" height="20" rx="8"/><rect x="21" y="32" width="11" height="58" rx="5.5"/><rect x="68" y="32" width="11" height="58" rx="5.5"/><rect x="34" y="84" width="15" height="72" rx="7"/><rect x="51" y="84" width="15" height="72" rx="7"/>';
-function bodySVG(val){const mx=Math.max(1,...Object.values(val));
-const col=m=>{const v=val[m]||0;return v?'rgba(255,'+Math.round(170-80*(v/mx))+','+Math.round(110-60*(v/mx))+','+(.28+.72*v/mx).toFixed(2)+')':'rgba(255,255,255,.07)'};
-const sh=(d,dx)=>{const [m,t]=d;const f=col(m);const tt='<title>'+esc(m+': '+fmtN(val[m]||0)+' sets')+'</title>';
-if(t==='ell')return '<ellipse data-m="'+slug(m)+'" cx="'+(d[2]+dx)+'" cy="'+d[3]+'" rx="'+d[4]+'" ry="'+d[5]+'" fill="'+f+'">'+tt+'</ellipse>';
-if(t==='rect')return '<rect data-m="'+slug(m)+'" x="'+(d[2]+dx)+'" y="'+d[3]+'" width="'+d[4]+'" height="'+d[5]+'" rx="3" fill="'+f+'">'+tt+'</rect>';
-return '<polygon data-m="'+slug(m)+'" points="'+d[2].split(' ').map(p=>{const [x,y]=p.split(',');return (+x+dx)+','+y}).join(' ')+'" fill="'+f+'">'+tt+'</polygon>'};
-const fig=(k,dx,lbl)=>'<g transform="translate('+dx+',0)" fill="rgba(255,255,255,.035)" stroke="rgba(255,255,255,.09)" stroke-width=".6">'+SIL+'</g>'+BODY[k].map(d=>sh(d,dx)).join('')+'<text x="'+(50+dx)+'" y="166" text-anchor="middle" fill="#66727f" font-size="7" letter-spacing="1">'+lbl+'</text>';
-return '<svg viewBox="0 0 210 170" role="img" aria-label="Sets per muscle on a body figure">'+fig('front',0,'FRONT')+fig('back',110,'BACK')+'</svg>'}
+/* ---------- BODY MAP v2: anatomical shapes, labels, tap to focus ---------- */
+const HALF=[[-4,19],[-6,23],[-15,26],[-23,29],[-28,34],[-30,44],[-31,56],[-32,66],[-32,80],[-31,92],[-30,99],[-26,100],[-25,92],[-25,80],[-24,66],[-23,54],[-20,44],[-18,52],[-17,64],[-15,74],[-17,84],[-18,100],[-16,118],[-17,132],[-12,154],[-13,162],[-5,162],[-5,152],[-5,134],[-4,118],[-2,100],[0,93]];
+const SILP=[...HALF,...HALF.slice(0,-1).reverse().map(([x,y])=>[-x,y])];
+const MSH={front:[
+['Neck',[[-4,19],[-5,24],[0,27],[5,24],[4,19]],0],
+['Traps',[[-6,23],[-15,26],[-11,28],[-5,27]],1],
+['Front delts',[[-17,28],[-23,29.5],[-26.5,35],[-25,42],[-21.5,38],[-18.5,32.5]],1],
+['Side delts',[[-24,29],[-28.5,33],[-30.5,41],[-28,44],[-26,36]],1],
+['Upper chest',[[-1,29],[-16,29.5],[-20,33.5],[-12,36],[-1,35]],1],
+['Chest',[[-1,36.5],[-12,37],[-20,35.5],[-19,43],[-12,47.5],[-2,46]],1],
+['Biceps',[[-24.5,45],[-29,48],[-30,57],[-27.5,64],[-24.5,57]],1],
+['Quads',[[-6,91],[-15,89],[-18,100],[-16,115],[-10,121],[-6.5,113],[-5.5,100]],1],
+['Adductors',[[-1,93],[-5,92.5],[-5.5,103],[-2,108]],1],
+['Calves',[[-13.5,127],[-16,135],[-14.5,147],[-11,141],[-11,130]],1]],
+back:[
+['Traps',[[0,19],[-6,22],[-17,27],[-11,31],[-3,31],[0,33]],1],
+['Rear delts',[[-19,29],[-25.5,31],[-28,38],[-24,40],[-20,35]],1],
+['Side delts',[[-24.5,29],[-28.5,33],[-30.5,41],[-28,44],[-26,36]],1],
+['Mid-back',[[-2,32],[-10,33],[-12,40],[-3,45]],1],
+['Triceps',[[-24.5,44],[-29.5,47],[-31,58],[-27.5,64],[-24.5,56]],1],
+['Lats',[[-10,36],[-19,40],[-18,54],[-14,66],[-8,57]],1],
+['Erectors',[[-1,46],[-5,46],[-5.5,72],[-1,74]],1],
+['Glutes',[[-1,78],[-12,77],[-18,86],[-15,96],[-6,96],[-1,92]],1],
+['Hamstrings',[[-4,99],[-16,98.5],[-17,110],[-13,122],[-7,122],[-4,110]],1],
+['Calves',[[-6,124],[-15,126],[-17,136],[-14,148],[-8,146],[-6,136]],1]]};
+const NEUTRAL={front:[[[-1,49],[-9,50],[-10,70],[-1,74]],[[-24.5,66],[-31,68],[-30.5,88],[-26,90]]],back:[[[-24.5,66],[-31,68],[-30.5,88],[-26,90]]]};
+/* label side (-1 left, 1 right) and wanted y; muscles labelled once */
+const LAB={front:[['Neck',1,16],['Upper chest',1,30],['Chest',1,44],['Adductors',1,100],['Front delts',-1,28],['Side delts',-1,41],['Biceps',-1,56],['Quads',-1,104]],
+back:[['Traps',-1,22],['Rear delts',-1,35],['Triceps',-1,52],['Glutes',-1,86],['Calves',-1,136],['Mid-back',1,30],['Lats',1,48],['Erectors',1,64],['Hamstrings',1,110]]};
+function smooth(pts){const n=pts.length;let d='M'+pts[0].map(v=>v.toFixed(1)).join(' ');
+for(let i=0;i<n;i++){const p0=pts[(i-1+n)%n],p1=pts[i],p2=pts[(i+1)%n],p3=pts[(i+2)%n];
+d+=' C'+[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6,p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6,p2[0],p2[1]].map(v=>v.toFixed(1)).join(' ')}return d+'Z'}
+function bodyFig(k,val,mx){const CX=100,mv=(pts,s)=>pts.map(([x,y])=>[CX+s*x,y]);
+const col=m=>{const v=val[m]||0;return v?'rgba(255,'+Math.round(176-86*(v/mx))+','+Math.round(112-62*(v/mx))+','+(.35+.65*v/mx).toFixed(2)+')':'rgba(255,255,255,.08)'};
+let h='<path d="'+smooth(mv(SILP,1))+'" fill="rgba(255,255,255,.045)" stroke="rgba(255,255,255,.16)" stroke-width=".7"/><circle cx="'+CX+'" cy="11" r="7.5" fill="rgba(255,255,255,.045)" stroke="rgba(255,255,255,.16)" stroke-width=".7"/>';
+NEUTRAL[k].forEach(p=>[-1,1].forEach(s=>{h+='<path d="'+smooth(mv(p,s))+'" fill="rgba(255,255,255,.05)"/>'}));
+const anc={};
+MSH[k].forEach(([m,p,mir])=>{const sl=slug(m);const t='<title>'+esc(m+': '+fmtN(val[m]||0)+' sets')+'</title>';
+(mir?[-1,1]:[1]).forEach(s=>{const q=mv(p,s);h+='<path data-m="'+sl+'" d="'+smooth(q)+'" fill="'+col(m)+'" stroke="rgba(10,14,20,.55)" stroke-width=".5">'+t+'</path>';
+const c=[q.reduce((a,b)=>a+b[0],0)/q.length,q.reduce((a,b)=>a+b[1],0)/q.length];(anc[m]=anc[m]||{})[s]=c})});
+[-1,1].forEach(side=>{let last=-99;LAB[k].filter(l=>l[1]===side).sort((a,b)=>a[2]-b[2]).forEach(([m,s,y])=>{y=Math.max(y,last+12);last=y;const a=(anc[m]||{})[s]||(anc[m]||{})[1];if(!a)return;
+const v=val[m]||0,sl=slug(m),tx=side<0?1:199,lx=side<0?CX-36:CX+36,num=v?' '+fmtN(v):'',tw=(m.length+num.length)*4.4+2,ex=side<0?tx+tw:tx-tw,ly=y-2.4;
+h+='<g data-m="'+sl+'" class="lb"><rect x="'+(side<0?tx-1:ex-1)+'" y="'+(y-8)+'" width="'+(tw+2)+'" height="12" fill="transparent"/><path d="M'+ex.toFixed(1)+' '+ly+' L'+lx+' '+ly+' L'+a[0].toFixed(1)+' '+a[1].toFixed(1)+'" fill="none" stroke="rgba(255,255,255,'+(v?'.3':'.13')+')" stroke-width=".45"/><circle cx="'+a[0].toFixed(1)+'" cy="'+a[1].toFixed(1)+'" r=".9" fill="#eef2f6" opacity="'+(v?.9:.3)+'"/>'+
+'<text x="'+tx+'" y="'+y+'" text-anchor="'+(side<0?'start':'end')+'" font-size="8" fill="'+(v?'#eef2f6':'#66727f')+'">'+esc(m)+(v?'<tspan font-weight="700" fill="#f2b46b">'+num+'</tspan>':'')+'</text></g>'})});
+return '<svg viewBox="0 0 200 172" role="img" aria-label="'+(k==='front'?'Front':'Back')+' of the body, sets per muscle">'+h+'<text x="'+CX+'" y="170" text-anchor="middle" fill="#66727f" font-size="6.5" letter-spacing="1.2">'+k.toUpperCase()+'</text></svg>'}
 function bodyCard(el,from,to,C){const val={};MUS.forEach(m=>{const v=vol(m,from,to,C).t;if(v)val[m]=v});
 const rows=Object.entries(val).sort((a,b)=>b[1]-a[1]);const mx=Math.max(1,...rows.map(r=>r[1]));
-$(el).innerHTML='<div class="bmap">'+bodySVG(val)+'<div class="bleg">'+(rows.length?rows.slice(0,12).map(([m,v])=>'<a class="hbar" href="#m-'+slug(m)+'" style="color:inherit;text-decoration:none"><span>'+esc(m)+'</span><div class="bar"><span style="width:'+(v/mx*100)+'%"></span></div><span class="small" style="text-align:right">'+fmtN(v)+'</span></a>').join(''):'<p class="small">No sets in this window.</p>')+'</div></div>';
-$(el).querySelector('svg').addEventListener('click',e=>{const t=e.target.closest('[data-m]');if(t)location.hash='#m-'+t.dataset.m});}
+const box=$(el);
+box.innerHTML='<div class="bmap"><div class="bfigs"><div class="bfig">'+bodyFig('front',val,mx)+'</div><div class="bfig">'+bodyFig('back',val,mx)+'</div></div>'+
+'<div class="bscale"><span>0</span><i></i><span>'+fmtN(mx)+' sets</span><em>Tap a muscle to find it</em></div>'+
+'<div class="bleg">'+(rows.length?rows.slice(0,14).map(([m,v])=>'<a class="hbar" data-m="'+slug(m)+'" href="#m-'+slug(m)+'" style="color:inherit;text-decoration:none"><span>'+esc(m)+'</span><div class="bar"><span style="width:'+(v/mx*100)+'%"></span></div><span class="small" style="text-align:right">'+fmtN(v)+'</span></a>').join(''):'<p class="small">No sets in this window.</p>')+'</div></div>';
+const root=box.querySelector('.bmap');
+const focus=sl=>{root.classList.toggle('focus',!!sl);root.querySelectorAll('[data-m]').forEach(n=>n.classList.toggle('hi',!!sl&&n.dataset.m===sl))};
+root.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const t=e.target.closest('[data-m]');focus(t?t.dataset.m:null)});
+root.addEventListener('pointerleave',()=>focus(null));
+root.querySelectorAll('svg').forEach(s=>s.addEventListener('click',e=>{if(e.pointerType==='mouse')return;const t=e.target.closest('[data-m]');const cur=root.querySelector('svg .hi');focus(t&&!(cur&&cur.dataset.m===t.dataset.m)?t.dataset.m:null)}))}
 /* ---------- CALENDAR ---------- */
 function renderCal(){const start=new Date(today);const dow=(start.getDay()+6)%7;start.setDate(start.getDate()-dow-28);
 const by={};W.forEach(w=>{(by[w.d]=by[w.d]||[]).push(w)});
