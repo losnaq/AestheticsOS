@@ -68,6 +68,13 @@ _Udfyldes, når visionen er afklaret. Hvert krav skal kunne forstås og testes u
 | 2026-12-19 | Today får et Training partner-kort: hvad der skal prioriteres på næste dag og hvorfor, ud fra mine data. Knappen "Ask your partner" sender mine sidste 4 ugers Hevy-sessioner med noter, muskelstatistik og Brain-indsigter til Claude med krav om kun egne øvelser og ingen generiske råd. | Første prioritet i kommentar V21 (docs/feedback/kommentar-v21.md). Det er en assistent, ikke et program. |
 | 2026-12-19 | Dips og incline-pres tæller ½ sæt for front delts. | Datastrømmen skal være korrekt (V21, 2:12). |
 | 2026-12-19 | "Bagud" måles mod min egen normale pause pr. muskel (28 dage). Uden kendt pause er rytmen ukendt, ikke bagud. Snit for tidligere uger tæller kun uger, som dataene dækker. S-tier vises fra 75 % af normal pause, andre fra 100 %. Hvilke muskler der hører til pull, push og legs, udledes af mine egne sessioner. | Fund fra separat review. Ingen faste antagelser udefra. |
+| 2026-12-19 | Physique- og 2027-siden er fjernet. Prioritetslisten er flyttet til Volume. | Physique var kun mine egne mål. Jeg planlægger ikke fremad, jeg reassesser løbende (kommentar v3). |
+| 2026-12-19 | Ingen inputfelter eller knapper, der kræves. Vægt logges i chatten og skrives til artefaktets database (collection "weights", weights/ÅÅÅÅ-MM-DD {d, kg, at}). | Jeg skal kun få information og anbefalinger. AI'en kører selv. |
+| 2026-12-19 | Partneren svarer kort: øvelse, sæt og intensitet pr. linje, plus hvorfor og forventede sæt ud fra mit eget snit pr. session. Kører selv, når der kommer en ny Hevy-session, og kan foldes sammen. | Kommentar v3. |
+| 2026-12-19 | Today er dommen, partneren, kropsfigur for 7 dage og kalender for 5 uger. Ring, rotationskort og regler er væk fra Today. | Jeg kiggede ikke på dem. Overblik og det visuelle først. |
+| 2026-12-19 | Volume er en rapport: data, analyse, diskussion og konklusion. Diskussion og konklusion skrives automatisk af Claude og gemmes, til der kommer nye data. | Som en eksamensrapport. Konklusionen er anbefalingerne. |
+| 2026-12-19 | Lifts viser linjegrafer pr. løft. Udvikling måles kun på samme øvelse (ikke på tværs af maskiner), og overskriften kræver mindst 3 sessioner. | Forskellige lægøvelser blev sammenlignet og gav et falsk "40 → 110 kg på 9 dage". |
+| 2026-12-19 | Brain finder selv nøglefund. Ingen Distil-knapper. | For svært at arbejde med selv. |
 | 2026-12-19 | Claude merger selv. Jeg godkender ikke noget i GitHub. | GitHub er dokumentation og backup, så intet går tabt, hvis en samtale løber løbsk. Beslutningerne træffes i samtalen. |
 
 ## Åbne spørgsmål
