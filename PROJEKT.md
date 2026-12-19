@@ -26,7 +26,7 @@ Artefaktet "Aesthetic OS" på claude.ai (https://claude.ai/artifact/F9wVj9LErL8t
 
 ## Visuel inspiration
 
-> Fra en skærmoptagelse, jeg delte 19. december 2026 (35 sek., filmet med telefon af en laptopskærm i et mørkt rum, skrå vinkel). Lyden er ikke gennemgået. Det er inspiration, ikke krav. Eksemplet er bygget til en triatlet, så indholdet skal oversættes til mine egne data.
+> Fra en skærmoptagelse, jeg delte 19. december 2026 (35 sek., filmet med telefon af en laptopskærm i et mørkt rum, skrå vinkel). Lyden er transskriberet lokalt: det er en engelsk motivations-voiceover om disciplin ("90% of it is just showing up"), ikke mine egne kommentarer. Det er inspiration, ikke krav. Eksemplet er bygget til en triatlet, så indholdet skal oversættes til mine egne data.
 
 Det, jeg tager med:
 
