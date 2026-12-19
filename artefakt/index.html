@@ -327,7 +327,10 @@ nav a{flex-shrink:0}
 
 <!-- BRAIN -->
 <style>
-#graph{width:100%;height:520px;display:block;cursor:pointer}
+#graph{width:100%;height:560px;display:block;cursor:pointer;border-radius:12px;background:radial-gradient(ellipse at 50% 55%,rgba(60,80,120,.25),rgba(5,8,13,.35) 70%)}
+.gcard{position:relative}
+.gtip{position:absolute;max-width:320px;background:rgba(10,14,20,.94);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.45;pointer-events:none;z-index:3;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.gtip small{display:block;color:var(--dim);font-size:11.5px;margin-top:4px}
 #graph text{font:12px Inter,sans-serif;fill:#cfd8e3;pointer-events:none}
 .syn{font-size:15.5px;line-height:1.55}
 .syn h3{font:600 13px Inter;color:var(--mute);margin:14px 0 4px}
@@ -344,7 +347,7 @@ nav a{flex-shrink:0}
 <section data-v="brain">
 <div class="top"><div><div class="kick">Everything you've figured out, connected</div><h1 id="bHead"><b>Brain.</b></h1><div class="sub">Brain-dump in any chat in the Training project. Claude files the insights here, in your words. Tap a topic to see how your view has built up.</div></div></div>
 <div class="grid">
-<div class="card s7"><h2>Network <em>topics sized by insights · lines = insights that touch both</em></h2><svg id="graph" role="img" aria-label="Network of training topics"></svg></div>
+<div class="card s7 gcard"><h2>Knowledge map <em>each star is one insight · grouped by topic · hover to read</em></h2><svg id="graph" role="img" aria-label="Map of your insights grouped by topic"></svg><div id="gtip" class="gtip" hidden></div></div>
 <div class="card s5"><h2><span id="synT">What you know now</span><em id="synMeta"></em></h2><div class="syn" id="syn"><p class="small">Pick a topic in the network, or distil the whole brain.</p></div><div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn" id="synBtn">Distil</button><button class="ghost" id="allBtn">Whole brain</button></div></div>
 <div class="card s12"><h2><span id="insT">All insights</span><em>newest first</em></h2><div class="chips" id="chips"></div><div id="insList"></div></div>
 </div>
@@ -654,19 +657,31 @@ const list=INS.filter(i=>!TOPIC||(i.topics||[]).includes(TOPIC)).sort((a,b)=>Str
 $('insT').textContent=TOPIC?TOPIC:'All insights';
 $('insList').innerHTML=list.map(i=>'<div class="ins">'+esc(i.text)+'<small>'+esc(i.d?fmtD(i.d):'')+' · '+esc((i.topics||[]).join(', '))+'</small></div>').join('')||'<p class="small">Nothing yet.</p>';
 drawGraph(tc,names);showSyn();}
-function drawGraph(tc,names){const svg=$('graph');const w=svg.clientWidth||600,h=520;svg.setAttribute('viewBox','0 0 '+w+' '+h);
-if(!names.length){svg.innerHTML='';return}
+function hashRnd(seed){let h=2166136261;for(const ch of String(seed))h=Math.imul(h^ch.charCodeAt(0),16777619);return ()=>{h=Math.imul(h^(h>>>15),2246822507);h=Math.imul(h^(h>>>13),3266489909);return ((h^=h>>>16)>>>0)/4294967296}}
+let STARS=[];
+function drawGraph(tc,names){const svg=$('graph');const w=svg.clientWidth||600,h=560;svg.setAttribute('viewBox','0 0 '+w+' '+h);
+if(!names.length){svg.innerHTML='';STARS=[];return}
 const co={};INS.forEach(i=>{const t=i.topics||[];for(let a=0;a<t.length;a++)for(let b=a+1;b<t.length;b++){const k=[t[a],t[b]].sort().join('|');co[k]=(co[k]||0)+1}});
-const N=names.map((t,i)=>{const a=i/names.length*Math.PI*2;return {t,x:w/2+Math.cos(a)*w*.3,y:h/2+Math.sin(a)*h*.3,r:7+Math.sqrt(tc[t])*5}});
+const N=names.map((t,i)=>{const a=i/names.length*Math.PI*2;return {t,x:w/2+Math.cos(a)*w*.3,y:h/2+Math.sin(a)*h*.3,r:16+Math.sqrt(tc[t])*7}});
 const idx=Object.fromEntries(N.map((n,i)=>[n.t,i]));const E=Object.entries(co).map(([k,v])=>{const [a,b]=k.split('|');return {a:idx[a],b:idx[b],v}});
 for(let it=0;it<260;it++){const f=N.map(()=>[0,0]);
-for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){let dx=N[i].x-N[j].x,dy=N[i].y-N[j].y,d2=dx*dx+dy*dy+.01,d=Math.sqrt(d2),k=9000/d2;f[i][0]+=dx/d*k;f[i][1]+=dy/d*k;f[j][0]-=dx/d*k;f[j][1]-=dy/d*k}
-E.forEach(e=>{const A=N[e.a],B=N[e.b];const dx=B.x-A.x,dy=B.y-A.y,d=Math.sqrt(dx*dx+dy*dy)+.01,k=(d-150)*.01*Math.min(3,e.v);f[e.a][0]+=dx/d*k;f[e.a][1]+=dy/d*k;f[e.b][0]-=dx/d*k;f[e.b][1]-=dy/d*k});
-N.forEach((n,i)=>{f[i][0]+=(w/2-n.x)*.004;f[i][1]+=(h/2-n.y)*.004;n.x=Math.max(n.r+40,Math.min(w-n.r-40,n.x+Math.max(-8,Math.min(8,f[i][0]))));n.y=Math.max(n.r+14,Math.min(h-n.r-18,n.y+Math.max(-8,Math.min(8,f[i][1]))))})}
+for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){let dx=N[i].x-N[j].x,dy=N[i].y-N[j].y,d2=dx*dx+dy*dy+.01,d=Math.sqrt(d2),k=14000/d2;f[i][0]+=dx/d*k;f[i][1]+=dy/d*k;f[j][0]-=dx/d*k;f[j][1]-=dy/d*k}
+E.forEach(e=>{const A=N[e.a],B=N[e.b];const dx=B.x-A.x,dy=B.y-A.y,d=Math.sqrt(dx*dx+dy*dy)+.01,k=(d-170)*.01*Math.min(3,e.v);f[e.a][0]+=dx/d*k;f[e.a][1]+=dy/d*k;f[e.b][0]-=dx/d*k;f[e.b][1]-=dy/d*k});
+N.forEach((n,i)=>{f[i][0]+=(w/2-n.x)*.004;f[i][1]+=(h/2-n.y)*.004;n.x=Math.max(n.r+50,Math.min(w-n.r-50,n.x+Math.max(-8,Math.min(8,f[i][0]))));n.y=Math.max(n.r+20,Math.min(h-n.r-26,n.y+Math.max(-8,Math.min(8,f[i][1]))))})}
 const on=t=>!TOPIC||t===TOPIC||co[[t,TOPIC].sort().join('|')];
-let g=E.map(e=>{const A=N[e.a],B=N[e.b];const hl=TOPIC&&(A.t===TOPIC||B.t===TOPIC);return '<line x1="'+A.x+'" y1="'+A.y+'" x2="'+B.x+'" y2="'+B.y+'" stroke="'+(hl?'#7fb8ff':'rgba(160,190,230,.18)')+'" stroke-width="'+Math.min(4,.6+e.v*.6)+'"/>'}).join('');
-g+=N.map(n=>'<g data-t="'+esc(n.t)+'" style="pointer-events:all;opacity:'+(on(n.t)?1:.28)+'"><circle cx="'+n.x+'" cy="'+n.y+'" r="'+(n.r+10)+'" fill="transparent"/><circle cx="'+n.x+'" cy="'+n.y+'" r="'+n.r+'" fill="'+(n.t===TOPIC?'#f2b46b':'#7fb8ff')+'" fill-opacity="'+(n.t===TOPIC?1:.75)+'"/><text x="'+n.x+'" y="'+(n.y+n.r+14)+'" text-anchor="middle">'+esc(n.t)+'</text></g>').join('');
+const dust=hashRnd('dust');let g='';for(let i=0;i<220;i++)g+='<circle cx="'+(dust()*w).toFixed(1)+'" cy="'+(dust()*h).toFixed(1)+'" r="'+(dust()*.9+.2).toFixed(2)+'" fill="#cfe0ff" opacity="'+(dust()*.35+.05).toFixed(2)+'"/>';
+g+=E.map(e=>{const A=N[e.a],B=N[e.b];const hl=TOPIC&&(A.t===TOPIC||B.t===TOPIC);return '<line x1="'+A.x+'" y1="'+A.y+'" x2="'+B.x+'" y2="'+B.y+'" stroke="'+(hl?'rgba(127,184,255,.6)':'rgba(160,190,230,.05)')+'" stroke-width="'+Math.min(3,.5+e.v*.4)+'"/>'}).join('');
+STARS=[];INS.forEach((ins,k)=>{const tp=ins.topics||[];const n=N[idx[tp[0]]];if(!n)return;const r=hashRnd(String(ins.text)+k);const a=r()*Math.PI*2,d=Math.sqrt(r())*(n.r+22);
+let x=n.x+Math.cos(a)*d,y=n.y+Math.sin(a)*d;if(tp[1]&&N[idx[tp[1]]]){const m=N[idx[tp[1]]];x+=(m.x-x)*.12;y+=(m.y-y)*.12}
+const age=ins.d?daysAgo(String(ins.d).slice(0,10)):99;STARS.push({x,y,ins,t:tp[0],s:1.4+r()*1.4+(age<=14?1:0),fresh:age<=14})});
+g+=N.map(n=>'<g data-t="'+esc(n.t)+'" style="pointer-events:all;opacity:'+(on(n.t)?1:.22)+'"><circle cx="'+n.x+'" cy="'+n.y+'" r="'+(n.r+14)+'" fill="'+(n.t===TOPIC?'rgba(242,180,107,.08)':'rgba(127,184,255,.025)')+'"/>'+
+STARS.map((st,k)=>st.t===n.t?'<circle data-i="'+k+'" cx="'+st.x.toFixed(1)+'" cy="'+st.y.toFixed(1)+'" r="'+st.s.toFixed(2)+'" fill="'+(n.t===TOPIC?'#f2b46b':st.fresh?'#ffffff':'#a9c9ff')+'" opacity="'+(st.fresh?1:.8)+'"/>':'').join('')+
+'<text x="'+n.x+'" y="'+(n.y+n.r+34)+'" text-anchor="middle" style="font-weight:600">'+esc(n.t)+'</text><text x="'+n.x+'" y="'+(n.y+n.r+48)+'" text-anchor="middle" style="fill:#7d8a99;font-size:11px">'+tc[n.t]+'</text></g>').join('');
 svg.innerHTML=g;}
+$('graph').addEventListener('mousemove',e=>{const c=e.target.closest('[data-i]');const tip=$('gtip');if(!c){tip.hidden=true;return}const st=STARS[+c.dataset.i];if(!st){tip.hidden=true;return}
+tip.innerHTML=esc(st.ins.text)+'<small>'+esc((st.ins.d?fmtD(String(st.ins.d).slice(0,10))+' · ':'')+(st.ins.topics||[]).join(', '))+'</small>';tip.hidden=false;
+const card=tip.parentElement.getBoundingClientRect();let x=e.clientX-card.left+14,y=e.clientY-card.top+14;if(x+330>card.width)x=Math.max(8,x-350);tip.style.left=x+'px';tip.style.top=y+'px'});
+$('graph').addEventListener('mouseleave',()=>{$('gtip').hidden=true});
 $('graph').addEventListener('click',e=>{const g=e.target.closest('g[data-t]');TOPIC=g?(TOPIC===g.dataset.t?null:g.dataset.t):null;renderBrain()});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;TOPIC=b.dataset.t||null;renderBrain()});
 $('allBtn').addEventListener('click',()=>{TOPIC=null;renderBrain();distil()});
