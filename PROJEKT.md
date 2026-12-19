@@ -22,7 +22,7 @@ Kun mig, før, under og efter træning.
 
 ## Nuværende version
 
-Artefaktet "Athlete OS" på claude.ai med visningerne Today, Lifts, Volume, Physique og Fuel. Det viser næste session i den faste rotation, dage siden hver muskelgruppe, anker-løft fra Hevy, physique-mål, morgenvægt og en månedsplan for 2027.
+Artefaktet "Aesthetic OS" på claude.ai (https://claude.ai/artifact/F9wVj9LErL8tuw7GKHPwv3). En kopi af siden ligger i `artefakt/index.html` som backup. Artefaktet er det, der kører; kopien opdateres, når siden ændres. Oprindeligt med visningerne Today, Lifts, Volume, Physique og Fuel. Det viser næste session i den faste rotation, dage siden hver muskelgruppe, anker-løft fra Hevy, physique-mål, morgenvægt og en månedsplan for 2027.
 
 ## Visuel inspiration
 
@@ -63,6 +63,8 @@ _Udfyldes, når visionen er afklaret. Hvert krav skal kunne forstås og testes u
 | 2026-12-19 | Projektet hedder Aesthetic OS, ikke Athlete OS. | Målet er æstetik og fysik, ikke en atlet-præstation. |
 | 2026-12-19 | Hevy er den eneste datakilde, der trackes efter i første version. | Det er det eneste, jeg har data fra nu. Visningerne skal vise ukendt frem for at gætte, hvor data mangler. |
 | 2026-12-19 | Datamodellen bygges med kilder som moduler, så cardio og kost kan tilføjes senere. | Inspirationen kræver mange kilder. Jeg vil kunne vokse ind i det uden at bygge om. |
+| 2026-12-19 | Today åbner med en ring: direkte arbejdssæt de sidste 7 dage, målt mod mit eget gennemsnit af de tre uger før. | Et tal, der kommer fra mine egne data og ikke fra et generisk mål. Finishers står som ukendt, fordi de ikke logges. |
+| 2026-12-19 | Ny Sources-visning: hver kilde er et modul med status og dækning (dage med data de sidste 30). Cardio og kost står som ikke forbundet. | Dækning er ikke fremgang. Nye kilder kan sættes på uden at bygge om. |
 | 2026-12-19 | Claude merger selv. Jeg godkender ikke noget i GitHub. | GitHub er dokumentation og backup, så intet går tabt, hvis en samtale løber løbsk. Beslutningerne træffes i samtalen. |
 
 ## Åbne spørgsmål
