@@ -77,6 +77,7 @@ _Udfyldes, når visionen er afklaret. Hvert krav skal kunne forstås og testes u
 | 2026-12-19 | Brain finder selv nøglefund. Ingen Distil-knapper. | For svært at arbejde med selv. |
 | 2026-12-19 | Kropsfiguren tegnes med muskelformer og navn plus antal sæt ved hver muskel. Tryk eller hover på en muskel fremhæver den samme muskel i figuren og i listen. | Klumpede ovaler uden navne var svære at aflæse, især på mobil. |
 | 2026-12-19 | UX-gennemgang (frie hænder): mobil først. Tekst skal kunne læses over baggrunden, temaknapper ligger under Sources på mobil, partnerens svar står øverst på mobil med korte begrundelseslinjer, kropsfiguren står uden dobbeltliste, kalenderen viser Pull/Push/Legs og tryk viser øvelserne, løft med én session står som en kort liste, bilaget i Volume er små fliser, Brain viser fund før kortet på mobil. | Siden skal være til at bruge på iPhone, og kun indhold der giver mening med ~4 ugers data får plads. |
+| 2026-12-20 | Baggrunden er et ægte foto af Kilimanjaro (Wikimedia Commons, GFDL 1.2, kreditering i artefakt/KREDIT.md og på siden), dæmpet i CSS af hensyn til læsbarhed. Tegningen er fjernet. | Jeg ville have ægte Kilimanjaro, ikke en tegning. |
 | 2026-12-19 | Claude merger selv. Jeg godkender ikke noget i GitHub. | GitHub er dokumentation og backup, så intet går tabt, hvis en samtale løber løbsk. Beslutningerne træffes i samtalen. |
 
 ## Åbne spørgsmål
