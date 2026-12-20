@@ -51,9 +51,17 @@ body.t-calm{--glass:rgba(28,36,48,.42);--line:rgba(255,255,255,.12)}body.t-calm 
 .pctl{display:flex;gap:10px;align-items:center}
 .ghost.sm{min-height:30px;padding:0 12px;font-size:12.5px;border-radius:99px}
 #pCard.col .pbody{display:none}
-.oe{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-top:1px solid var(--line)}
-.oe b{font:600 16px "Inter Tight",Inter,sans-serif}.oe .sx{font:600 15px "Inter Tight",Inter,sans-serif;color:var(--warm);white-space:nowrap}
-.oe span.small{grid-column:1/-1}
+.pone{max-width:760px}
+.oe{border-top:1px solid var(--line);padding:11px 0}
+.oe summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.oe summary::-webkit-details-marker{display:none}
+.oe[open] summary .sx{color:var(--ink)}
+.oe .small{display:block;margin-top:6px}
+.pwhy{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.pwhy summary{cursor:pointer;color:var(--mute);font-size:13px}
+.pwhy[open] summary{margin-bottom:6px}
+.oe b{font:600 17px "Inter Tight",Inter,sans-serif}.oe .sx{font:500 15px Inter,sans-serif;color:var(--warm)}
+
 .bmap{display:flex;flex-direction:column;gap:12px}
 .bfigs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .bfig{flex:1 1 210px;max-width:380px}
@@ -170,8 +178,9 @@ section[data-v]{display:none}section[data-v].on{display:block}
 </div>
 <div class="grid">
 <div class="card s12 partner" id="pCard"><h2>Training partner <span class="pctl"><em id="pStamp">from Hevy · your notes · Brain</em><button class="ghost sm" id="pFold" aria-expanded="true">Hide</button></span></h2>
-<div class="pbody"><div class="pgrid"><div><div class="pcall" id="pCall">-</div><div id="pDue"></div><div class="small" id="pOther" style="margin-top:10px"></div></div>
-<div class="pask"><div class="small" style="color:var(--dim);margin-bottom:8px">Next session, written by Claude from your own data. Updates by itself after each workout.</div><div id="pAns"><p class="small">Waiting for your Hevy data…</p></div><button class="ghost sm" id="pBtn" style="margin-top:12px">Refresh</button></div></div></div></div>
+<div class="pbody"><div class="pone"><div id="pAns"><div class="pcall" id="pCall">-</div><p class="small">Writing your next session…</p></div>
+<details class="pwhy"><summary>Why these muscles</summary><div id="pDue"></div><div class="small" id="pOther" style="margin-top:10px"></div></details>
+<button class="ghost sm" id="pBtn" hidden>Refresh</button></div></div></div>
 <div class="card s6"><h2>Last 7 days on your body <em>direct sets · ½ for helpers</em></h2><div id="tBody"></div></div>
 <div class="card s6"><h2>Calendar <em>last 5 weeks · from Hevy</em></h2><div id="tCal"></div></div>
 <div hidden><div id="ringF"></div><b id="ringV"></b><small id="ringL"></small><div id="ringRows"></div><div id="rot"></div><div id="mgs"></div><div id="last"></div></div>
@@ -502,7 +511,7 @@ const nextTrain=order[nextIdx]==='rest'?order[(nextIdx+1)%5]:order[nextIdx];
 const nextRoutine={pull:(()=>{const p=W.find(w=>/pull 1/i.test(w.t));return p?'Pull 2 · RDL':'Pull 1 · chin-ups'})(),push:(()=>{const p=W.find(w=>/push/i.test(w.t)||kind(w)==='push');return p&&/2/.test(p.t)?'Push 1 · incline barbell':'Push 2 · incline dumbbells'})(),legs:'Legs · squat first, always'}[nextTrain];
 if(ago===0){$('tHead').innerHTML='<b>'+esc(name[lastK])+' done.</b> <span>'+esc(name[nextTrain])+' is next.</span>';}
 else{$('tHead').innerHTML='<b>'+esc(name[nextTrain])+' is next.</b> <span>'+(isRestToday?'Or rest, if you need it.':'Go when you feel fresh.')+'</span>';}
-$('tSub').textContent='Next: '+nextRoutine+'. Last: '+lastW.t+', '+(ago===0?'today':ago===1?'yesterday':ago+' days ago')+'.';
+$('tSub').textContent='Last: '+lastW.t+', '+(ago===0?'today':ago===1?'yesterday':ago+' days ago')+'.';
 $('rot').innerHTML=order.map((k,i)=>{const cls=i===idx?'done':(i===(order[nextIdx]==='rest'&&ago===0?(nextIdx+1)%5:nextIdx)?'now':'');
 const lbl=i===idx?'last':cls==='now'?'next':'';
 return '<div class="step '+cls+'"><b>'+name[k]+'</b><small>'+lbl+'&nbsp;</small></div>'}).join('');
@@ -551,7 +560,7 @@ let PNEXT='pull',PST=[];
 function renderPartner(next,ST,name,C){PNEXT=next;PST=ST;
 const FD=fitFrom(C);const fit=(FD[next]&&FD[next].length?FD[next]:FIT[next])||[];
 const cand=ST.filter(x=>fit.includes(x.m)&&(x.since===null?TR[x.tier]<=1:((x.due!==null&&x.due>=(x.tier==='S'?.75:1))||(x.avg&&x.w7<x.avg*.6)))).sort((a,b)=>TR[a.tier]-TR[b.tier]||(b.due??9)-(a.due??9)).slice(0,4);
-$('pCall').innerHTML=cand.length?'<b>'+esc(name[next])+'</b> <span>is next. Bring in '+esc(cand.slice(0,2).map(x=>x.m.toLowerCase()).join(' and '))+'.</span>':'<b>'+esc(name[next])+'</b> <span>is next. Nothing that fits it is behind your usual rhythm.</span>';
+if($('pCall'))$('pCall').innerHTML=cand.length?'Bring in '+esc(cand.slice(0,2).map(x=>x.m.toLowerCase()).join(' and '))+'.':'Nothing that fits '+esc(name[next].toLowerCase())+' is behind your usual rhythm.';
 $('pDue').innerHTML=cand.map(x=>'<a class="due" href="#m-'+slug(x.m)+'"><span class="tb '+x.tier+'">'+(x.tier||'·')+'</span><span><b>'+esc(x.m)+'</b><span class="why">'+esc(whyOf(x))+'</span></span><span class="d">'+(x.since===null?'?':x.since+'d')+'</span></a>').join('');
 const other=ST.filter(x=>!fit.includes(x.m)&&TR[x.tier]<=1&&x.due!==null&&x.due>=1.2).sort((a,b)=>b.due-a.due);
 $('pOther').textContent=other.length?'Also behind, for another day: '+other.map(x=>x.m.toLowerCase()+' ('+x.since+' d'+(x.usual?', usually '+x.usual:'')+')').join(', ')+'.':'';}
@@ -561,16 +570,16 @@ muskler:PST.map(x=>({muskel:x.m,tier:x.tier||'-',dage_siden_direkte:x.since,dage
 indsigter:(typeof INS!=='undefined'?INS:[]).slice().sort((a,b)=>String(b.d).localeCompare(String(a.d))).slice(0,50).map(i=>({dato:i.d,tekst:i.text}))}}
 function showPartner(v,at,next){if(!v||!v.overskrift)return;const stale=next&&next!==PNEXT;
 const oe=Array.isArray(v.oevelser)?v.oevelser:null;const pts=Array.isArray(v.punkter)?v.punkter:[];
-$('pAns').innerHTML=(stale?'<p class="small" style="color:var(--warm);margin:0 0 6px">Written for a '+esc(next)+' day. Updating…</p>':'')+'<div class="pans"><h3>'+esc(v.overskrift)+'</h3>'+
-(oe?oe.map(o=>'<div class="oe"><b>'+esc(o.navn)+'</b><span class="sx">'+esc(o.saet)+(o.hvordan?' · '+esc(o.hvordan):'')+'</span><span class="small">'+esc(o.hvorfor||'')+'</span></div>').join(''):pts.map(p=>'<div class="pi"><b>'+esc(p.hvad)+'</b><span>'+esc(p.hvorfor)+'</span></div>').join(''))+
+$('pAns').innerHTML=(stale?'<p class="small" style="color:var(--warm);margin:0 0 6px">Written for a '+esc(next)+' day. Updating…</p>':'')+'<div class="pans"><div class="pcall">'+esc(v.overskrift)+'</div>'+
+(oe?oe.map(o=>'<details class="oe"><summary><b>'+esc(o.navn)+'</b><span class="sx">'+esc(o.saet)+(o.hvordan?' · '+esc(o.hvordan):'')+'</span></summary>'+(o.hvorfor?'<span class="small">'+esc(o.hvorfor)+'</span>':'')+'</details>').join(''):pts.map(p=>'<div class="pi"><b>'+esc(p.hvad)+'</b><span>'+esc(p.hvorfor)+'</span></div>').join(''))+
 (v.obs?'<p class="small" style="margin:10px 0 0">'+esc(v.obs)+'</p>':'')+'</div>';
 if(at)$('pStamp').textContent='updated '+new Date(at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});}
-function pKey(){const last=W.map(w=>w.d).sort().pop()||'';return last+'|'+W.filter(w=>w.d===last).length+'|'+PNEXT}
+function pKey(){return 'v4|'+pKey0()}function pKey0(){const last=W.map(w=>w.d).sort().pop()||'';return last+'|'+W.filter(w=>w.d===last).length+'|'+PNEXT}
 let PLAST=null,PRUN=null,PLIVE=false;
 async function askPartner(){const sample=await window.claude?.use?.('sample');if(!sample){$('pAns').innerHTML='<p class="small">Open on claude.ai to get your partner\'s call.</p>';return}
 const key=pKey();if(PRUN===key)return;PRUN=key;const b=$('pBtn');b.disabled=true;b.textContent='Thinking…';
 if(!PLAST)$('pAns').innerHTML='<p class="small">Reading your last four weeks…</p>';
-const prompt='Du er Js træningspartner i Aesthetic OS. Han træner bodybuilding for æstetik. Du må KUN bygge på dataene herunder: hans Hevy-sessioner de sidste 4 uger (med hans egne noter), muskelstatistik udledt af dem og hans egne indsigter fra Brain. Ingen generiske træningsråd, ingen viden udefra.\nRotationen (pull, rest, push, legs, rest) er en ramme, ikke et program. Han afgør selv ud fra kroppen, om han træner. Næste dag i rotationen er: '+PNEXT+'.\nLav et KORT, nemt struktureret forslag til næste session, som han selv ville skrive det, fx "Chin-ups · 2 · begge AMRAP" og "Rows · 2 · AMRAP, dropset". Kun HANS øvelser (navne fra dataene, gerne forkortet). 3-6 øvelser i den rækkefølge han skal tage dem. Antal sæt og intensitet skal komme fra hvad han plejer og hvad der har virket i dataene. Hvorfor: maks 14 ord, med et konkret tal eller en dato. Finishers efter bendage logges ikke, så manglende data er ukendt, ikke nul.\nSkriv på dansk, du-form. Ingen tankestreger, brug "-".\nData (JSON):\n'+JSON.stringify(partnerData())+'\n\nReturnér JSON: {"overskrift":"én kort sætning med dommen, maks 12 ord","oevelser":[{"navn":"øvelse","saet":"2","hvordan":"AMRAP / dropset / tung top-sæt osv.","hvorfor":"maks 14 ord"}],"obs":"én kort sætning fra noter eller indsigter han bør huske, eller tom streng"}';
+const prompt='Du er Js træningspartner i Aesthetic OS. Han træner bodybuilding for æstetik. Du må KUN bygge på dataene herunder: hans Hevy-sessioner de sidste 4 uger (med hans egne noter), muskelstatistik udledt af dem og hans egne indsigter fra Brain. Ingen generiske træningsråd, ingen viden udefra.\nRotationen (pull, rest, push, legs, rest) er en ramme, ikke et program. Han afgør selv ud fra kroppen, om han træner. Næste dag i rotationen er: '+PNEXT+'.\nLav et KORT, nemt struktureret forslag til næste session, som han selv ville skrive det, fx "Chin-ups · 2 · both AMRAP" og "Rows · 2 · AMRAP, dropset". Kun HANS øvelser (navne fra dataene, gerne forkortet). 3-6 øvelser i den rækkefølge han skal tage dem. Antal sæt og intensitet skal komme fra hvad han plejer og hvad der har virket i dataene. Hvorfor: maks 14 ord, med et konkret tal eller en dato. Finishers efter bendage logges ikke, så manglende data er ukendt, ikke nul.\nWrite in English, like the rest of the app, second person. Short. No dashes, use "-". Tap reveals "hvorfor", so keep "saet" and "hvordan" to max 6 words together, e.g. "2 · both AMRAP" or "2 · 16 kg, near failure".\nData (JSON):\n'+JSON.stringify(partnerData())+'\n\nReturnér JSON: {"overskrift":"én kort sætning med dommen, maks 12 ord","oevelser":[{"navn":"øvelse","saet":"2","hvordan":"AMRAP / dropset / tung top-sæt osv.","hvorfor":"maks 14 ord"}],"obs":"én kort sætning fra noter eller indsigter han bør huske, eller tom streng"}';
 try{const v=await sample.json(prompt,{modelTier:'default'});const at=new Date().toISOString();PLAST={v,at,next:PNEXT,key};showPartner(v,at,PNEXT);if(pDb)pDb.doc('partner/last').set({v,at,next:PNEXT,key}).catch(()=>{});}
 catch(e){PRUN=null;if(!PLAST)$('pAns').innerHTML='<p class="small">'+(e&&e.code==='rate_limited'?'Too many requests right now - it will try again later.':'Could not get a call right now.')+'</p>'}
 finally{b.disabled=false;b.textContent='Refresh'}}
