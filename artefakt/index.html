@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aesthetic OS</title>
-<meta name="claude:search" content="Aesthetic OS, a personal physique operating system for a bodybuilder, set on dark glass panels over Kilimanjaro at dusk. It shows the next session in a fixed rotation, days since each muscle group was trained, progress on anchor lifts pulled from Hevy, physique goals, a morning bodyweight log and a month-by-month plan for 2027. Similar to a fitness dashboard or athlete command center.">
+<meta name="claude:search" content="Aesthetic OS, a personal physique operating system for a bodybuilder, set on dark glass panels over a photo of Kilimanjaro. It shows the next session in a fixed rotation, days since each muscle group was trained, progress on anchor lifts pulled from Hevy, physique goals, a morning bodyweight log and a month-by-month plan for 2027. Similar to a fitness dashboard or athlete command center.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -20,7 +20,7 @@ h2{font-size:14px;font-weight:600;color:var(--mute)}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 body.t-night{--glass:rgba(8,11,16,.86)}body.t-night #sky{opacity:.35}
-body.t-calm{--glass:rgba(28,36,48,.42);--line:rgba(255,255,255,.12)}body.t-calm #sky svg{filter:brightness(1.12) saturate(1.1)}
+body.t-calm{--glass:rgba(28,36,48,.42);--line:rgba(255,255,255,.12)}body.t-calm #sky .photo{filter:brightness(.68) saturate(.95)}
 .hdr{display:flex;justify-content:flex-end;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
 .themes{display:flex;gap:2px;padding:3px;border-radius:99px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px)}
 .themes button{border:0;background:transparent;color:var(--mute);border-radius:99px;padding:0 12px;min-height:30px;font-size:12.5px;cursor:pointer}
@@ -93,9 +93,10 @@ body.t-calm{--glass:rgba(28,36,48,.42);--line:rgba(255,255,255,.12)}body.t-calm 
 
 <style>
 #sky{position:fixed;inset:0;z-index:-1}
-#sky svg{width:100%;height:100%;display:block}
+#sky .photo{position:absolute;inset:0;background:#0a0e14 url(kilimanjaro.jpg) center 42%/cover no-repeat;filter:brightness(.58) saturate(.9) contrast(1.05)}
+@media(max-width:640px){#sky .photo{background-image:url(kilimanjaro-s.jpg);background-position:50% 35%}}
 #sky::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,15,.6) 0%,rgba(6,9,15,.15) 30%,rgba(6,9,15,0) 55%);pointer-events:none}
-@media(max-width:640px){#sky::after{background:linear-gradient(180deg,rgba(6,9,15,.86) 0%,rgba(6,9,15,.7) 45%,rgba(6,9,15,.35) 80%)}.hdr .themes{display:none}.hdr{width:100%;justify-content:flex-end}h1{font-size:30px!important}}
+@media(max-width:640px){#sky::after{background:linear-gradient(180deg,rgba(6,9,15,.75) 0%,rgba(6,9,15,.45) 40%,rgba(6,9,15,.2) 80%)}.hdr .themes{display:none}.hdr{width:100%;justify-content:flex-end}h1{font-size:30px!important}}
 .top h1,.top .sub,.top .kick{text-shadow:0 1px 12px rgba(0,0,0,.55)}
 .app{display:grid;grid-template-columns:76px minmax(0,1fr);min-height:100vh}
 nav{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 0;background:rgba(10,14,20,.55);backdrop-filter:blur(14px);border-right:1px solid var(--line)}
@@ -127,35 +128,7 @@ section[data-v]{display:none}section[data-v].on{display:block}
 </style>
 
 <div id="sky" aria-hidden="true">
-<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
-<defs>
-<linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060a12"/><stop offset=".42" stop-color="#16233a"/><stop offset=".64" stop-color="#3b4258"/><stop offset=".8" stop-color="#8a6f66"/><stop offset=".92" stop-color="#c88f62"/><stop offset="1" stop-color="#e0a46a"/></linearGradient>
-<linearGradient id="kibo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5466"/><stop offset=".55" stop-color="#2a3140"/><stop offset="1" stop-color="#151a23"/></linearGradient>
-<linearGradient id="maw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4252"/><stop offset="1" stop-color="#171c25"/></linearGradient>
-<linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef3f8"/><stop offset="1" stop-color="#b9c4d2"/></linearGradient>
-<linearGradient id="plain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2420"/><stop offset="1" stop-color="#07080a"/></linearGradient>
-<linearGradient id="cloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9b6a8" stop-opacity="0"/><stop offset=".5" stop-color="#c9b6a8" stop-opacity=".28"/><stop offset="1" stop-color="#c9b6a8" stop-opacity="0"/></linearGradient>
-<radialGradient id="sun" cx=".7" cy=".82" r=".6"><stop offset="0" stop-color="#f5b97c" stop-opacity=".45"/><stop offset=".5" stop-color="#c2785a" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-</defs>
-<rect width="1600" height="1000" fill="url(#g1)"/><rect width="1600" height="1000" fill="url(#sun)"/>
-<g fill="#fff" opacity=".6"><circle cx="210" cy="120" r="1.2"/><circle cx="480" cy="70" r="1"/><circle cx="760" cy="150" r="1.3"/><circle cx="1040" cy="90" r="1"/><circle cx="1320" cy="140" r="1.2"/><circle cx="1480" cy="60" r="1"/><circle cx="640" cy="40" r=".9"/><circle cx="900" cy="220" r=".8"/><circle cx="1200" cy="240" r=".9"/><circle cx="330" cy="250" r=".8"/><circle cx="1110" cy="30" r=".8"/><circle cx="1560" cy="200" r="1"/><circle cx="90" cy="300" r=".8"/><circle cx="560" cy="190" r=".7"/></g>
-<path d="M-20 780 L120 700 L200 640 L240 655 L270 600 L295 615 L320 560 L340 585 L362 540 L385 575 L410 560 L450 610 L520 650 L600 690 V1000 H-20Z" fill="url(#maw)" opacity=".9"/>
-<path d="M330 572 L340 585 L352 560 L362 540 L374 562 L385 575 L370 580 L355 575 L345 592Z" fill="#c9d3df" opacity=".45"/>
-<g transform="translate(0,-160) scale(1,1.2)"><path d="M120 820 L300 760 C460 650 600 540 700 455 C740 420 770 402 800 396 L860 388 L900 396 L930 386 L990 390 L1040 398 C1080 404 1110 420 1150 452 C1260 540 1400 650 1600 740 V1000 H120Z" fill="url(#kibo)"/>
-<path d="M745 418 C770 402 790 398 800 396 L860 388 L900 396 L930 386 L990 390 L1040 398 C1070 403 1092 414 1118 432 L1108 446 L1100 492 L1090 450 L1074 448 L1062 466 L1050 446 L1028 444 L1022 506 L1010 446 L986 440 L978 458 L964 438 L934 436 L926 478 L914 436 L884 432 L874 450 L860 430 L834 434 L826 488 L816 436 L796 434 L786 452 L772 434 L760 450Z" fill="url(#snow)" opacity=".9"/>
-<path d="M1118 432 L1140 448 L1134 476 L1124 456Z M745 418 L728 432 L734 452 L748 432Z M1022 506 L1026 540 L1018 508Z M826 488 L829 520 L822 490Z" fill="#dfe6ee" opacity=".55"/>
-</g>
-<rect y="560" width="1600" height="200" fill="url(#cloud)"/>
-<path d="M0 690 C200 672 380 700 560 684 C760 666 960 700 1160 684 C1340 670 1480 690 1600 680 V760 H0Z" fill="#b9a596" opacity=".12"/>
-<path d="M0 790 C300 770 600 800 900 782 C1200 766 1400 790 1600 778 V1000 H0Z" fill="url(#plain)"/>
-<g fill="#050608">
-<path d="M250 792 L254 742 L258 792Z"/><path d="M196 748 C215 730 300 728 318 748 C300 756 214 756 196 748Z"/>
-<path d="M1268 786 L1272 722 L1277 786Z"/><path d="M1200 728 C1226 704 1326 704 1350 728 C1324 738 1226 738 1200 728Z"/><path d="M1272 740 L1250 728 M1274 740 L1300 726" stroke="#050608" stroke-width="3"/>
-<path d="M1452 790 L1455 758 L1458 790Z"/><path d="M1418 760 C1432 748 1480 748 1494 760 C1480 766 1432 766 1418 760Z"/>
-<path d="M0 808 C150 796 300 812 460 802 C620 792 760 812 900 804 C1080 794 1300 814 1600 800 V1000 H0Z"/>
-</g>
-<rect y="0" width="1600" height="1000" fill="#05080d" opacity=".22"/>
-</svg>
+<div class="photo"></div>
 </div>
 
 <div class="app">
@@ -381,7 +354,7 @@ nav a{flex-shrink:0}
 <section data-v="sources">
 <div class="top"><div><div class="kick">Sources · last 30 days</div><h1 id="sHead"><b>Sources.</b></h1><div class="sub">Every number in Aesthetic OS comes from these. A source that isn't connected shows as unknown, never as zero.</div></div></div>
 <div class="grid" id="srcCards"></div>
-<div class="grid" style="margin-top:14px"><div class="card s12"><h2>Coverage <em>days with data · last 30</em></h2><div id="srcCov"></div></div><div class="card s12"><h2>Look <em>background and glass</em></h2><div class="themes" role="group" aria-label="Theme" style="display:inline-flex"><button data-t="glass">Glass</button><button data-t="calm">Calm</button><button data-t="night">Night</button></div></div></div>
+<div class="grid" style="margin-top:14px"><div class="card s12"><h2>Coverage <em>days with data · last 30</em></h2><div id="srcCov"></div></div><div class="card s12"><h2>Look <em>background and glass</em></h2><p class="small" style="margin:0 0 10px">Photo: Mount Kilimanjaro, Muhammad Mahdi Karim, Wikimedia Commons, GFDL 1.2.</p><div class="themes" role="group" aria-label="Theme" style="display:inline-flex"><button data-t="glass">Glass</button><button data-t="calm">Calm</button><button data-t="night">Night</button></div></div></div>
 </section>
 
 <!-- BRAIN -->
