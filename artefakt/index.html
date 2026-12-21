@@ -825,8 +825,9 @@ function listTier(m){const k=String(m).toLowerCase().replace(/^upper /,'');for(c
 const T_LIST=PRIO_T.map(([t,m])=>[t,m.split(' · ').map(x=>x.trim())]);
 function renderPhotos(){const el=$('phRead');if(!el)return;
 if(PH_ERR&&!PHR.length){el.innerHTML='<p class="small">Couldn\'t load photo reads. Unknown, not empty.</p>';$('phMeta').textContent='';return}
-const now=today,list=PHR.filter(p=>okPh(p)&&parseD(p.d)<=now);
-if(!list.length){el.innerHTML='<p class="small">No photo reads yet.</p>';$('phMeta').textContent='';return}
+const now=today,list=PHR.filter(p=>okPh(p)&&!p.ref&&parseD(p.d)<=now),refs=PHR.filter(p=>okPh(p)&&p.ref).sort((a,b)=>b.d.localeCompare(a.d));
+const refHtml=refs.length?'<div class="small" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)"><b style="color:var(--ink)">Reference · how you can look</b>'+refs.map(r=>'<br>'+esc(fmtD(r.d)+' '+r.d.slice(0,4)+': '+[r.angle,r.light,r.note].filter(Boolean).join(' · '))).join('')+'<br><span style="color:var(--dim)">Not counted in the ranking above.</span></div>':'';
+if(!list.length){el.innerHTML='<p class="small">No photo reads yet.</p>'+refHtml;$('phMeta').textContent='';return}
 const sorted=[...list].sort((a,b)=>b.d.localeCompare(a.d)),latest=sorted[0],agg={};
 sorted.forEach(p=>{const age=(now-parseD(p.d))/864e5,w=age<=30?1:Math.pow(.5,(age-30)/30);if(!Number.isFinite(w))return;
 p.reads.forEach(r=>{if(!r||typeof r.m!=='string'||!Number.isFinite(r.gap))return;const g=Math.max(0,Math.min(3,r.gap));
@@ -839,7 +840,7 @@ el.innerHTML='<div class="small" style="margin-bottom:10px">Latest: '+esc([lates
 rows.map((r,i)=>{const t=listTier(r.m);const tags=[lab(r.g),r.n<2?'1 photo day':r.n+' photo days',t?'your list: '+t:'not on your list',r.w<.25?'old read':'',hidLatest.has(r.m)&&r.last.d!==latest.d?'not visible in latest':''].filter(Boolean);
 return '<div class="tier '+(r.g>=2.5?'S':r.g>=1.5?'A':r.g>=.5?'B':'C')+'"><b>'+(i+1)+'</b><span><strong style="color:var(--ink)">'+esc(r.m)+'</strong> · '+esc(tags.join(' · '))+'<br><span class="small">'+esc(fmtD(r.last.d)+': '+(r.last.note||''))+'</span></span></div>'}).join('')+
 ([...hidAny].filter(m=>!agg[m]).length?'<p class="small" style="margin:10px 0 0">Not readable in the photos yet: '+esc([...hidAny].filter(m=>!agg[m]).join(', '))+'. Unknown, not zero.</p>':'')+
-'<p class="small" style="margin:6px 0 0;color:var(--dim)">Claude\'s read of your photos. Your list above stays the decision; this is a second opinion.</p>'}
+'<p class="small" style="margin:6px 0 0;color:var(--dim)">Claude\'s read of your photos. Your list above stays the decision; this is a second opinion.</p>'+refHtml}
 
 /* ---------- FUEL ---------- */
 let WT=[];
