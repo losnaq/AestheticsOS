@@ -647,13 +647,11 @@ return '<svg viewBox="0 0 200 172" role="img" aria-label="'+(k==='front'?'Front'
 function bodyRecs(C,val){const ST=mStats(C);const FD=fitFrom(C);const cap=t=>t[0].toUpperCase()+t.slice(1);
 const days=m=>['pull','push','legs'].filter(k=>((FD[k]&&FD[k].length)?FD[k]:FIT[k]).includes(m));
 const when=m=>{const d=days(m);if(!d.length)return '';const k=d.includes(PNEXT)?PNEXT:d[0];return ' on your next '+cap(k)};
-const behind=ST.filter(x=>x.avg&&x.avg>=1&&x.w7<x.avg*.7&&TR[x.tier]<=2).sort((a,b)=>TR[a.tier]-TR[b.tier]||(a.w7/a.avg)-(b.w7/b.avg)).slice(0,3);
-const over=ST.filter(x=>x.avg&&x.avg>=1&&x.w7>x.avg*1.6&&TR[x.tier]>=3).sort((a,b)=>b.w7/b.avg-a.w7/a.avg).slice(0,1);
+const due=ST.filter(x=>TR[x.tier]<=2&&x.usual&&x.since!==null&&x.since>=x.usual*(x.tier==='S'?.75:1)).sort((a,b)=>TR[a.tier]-TR[b.tier]||b.due-a.due).slice(0,3);
 const unk=ST.filter(x=>!val[x.m]&&['Calves','Glutes','Quads','Hamstrings','Adductors'].includes(x.m)).map(x=>x.m.toLowerCase());
-const li=behind.map(x=>{const add=Math.max(1,Math.round(x.avg-x.w7));return '<div class="rec"><span class="tb '+x.tier+'">'+x.tier+'</span><div><b>'+esc(x.m)+': add ~'+add+(add===1?' set':' sets')+esc(when(x.m))+'.</b><span class="small">'+fmtN(x.w7)+' this week vs your usual '+fmtN(Math.round(x.avg*10)/10)+'.</span></div></div>'});
-over.forEach(x=>li.push('<div class="rec"><span class="tb '+x.tier+'">'+x.tier+'</span><div><b>'+esc(x.m)+': no need for more.</b><span class="small">'+fmtN(x.w7)+' this week vs your usual '+fmtN(Math.round(x.avg*10)/10)+', and it is '+x.tier+' tier.</span></div></div>'));
+const li=due.map(x=>{const n=x.perSess?Math.max(1,Math.round(x.perSess)):null;return '<div class="rec"><span class="tb '+x.tier+'">'+x.tier+'</span><div><b>'+esc(x.m)+': due'+esc(when(x.m))+(n?', your usual ~'+n+(n===1?' set':' sets'):'')+'.</b><span class="small">Last direct work '+x.since+' d ago. You usually go '+x.usual+' d between.</span></div></div>'});
 const note=unk.length?'<p class="small" style="margin:8px 0 0">No sets logged for '+esc(unk.join(', '))+'. Leg-day finishers aren\'t logged, so that is unknown, not zero.</p>':'';
-return '<div class="recs"><h3>What to do this week</h3>'+(li.length?li.join(''):'<p class="small" style="margin:0">Everything on your top tiers is at or above your own usual.</p>')+note+'</div>'}
+return '<div class="recs"><h3>What to do this week</h3>'+(li.length?li.join(''):'<p class="small" style="margin:0">Nothing on your top tiers is past its usual gap.</p>')+note+'</div>'}
 function bodyCard(el,from,to,C){const val={};MUS.forEach(m=>{const v=vol(m,from,to,C).t;if(v)val[m]=v});
 const rows=Object.entries(val).sort((a,b)=>b[1]-a[1]);const mx=Math.max(1,...rows.map(r=>r[1]));
 const box=$(el);
