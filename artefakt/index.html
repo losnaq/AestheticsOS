@@ -73,6 +73,12 @@ body.t-calm{--glass:rgba(28,36,48,.42);--line:rgba(255,255,255,.12)}body.t-calm 
 .bscale{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim);flex-wrap:wrap}
 .bscale i{display:block;width:90px;height:6px;border-radius:6px;background:linear-gradient(90deg,rgba(255,176,112,.35),rgba(255,90,50,1))}
 .bscale em{font-style:normal;margin-left:auto}
+.recs{border-top:1px solid var(--line);padding-top:12px}
+.recs h3{font:600 15px "Inter Tight",Inter,sans-serif;margin:0 0 6px}
+.rec{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start;padding:7px 0}
+.rec b{font-weight:600;display:block}.rec .small{display:block}
+.rec .tb{font:700 12px "Inter Tight",Inter,sans-serif;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:rgba(255,255,255,.07)}
+.rec .tb.S{background:var(--warm);color:#1a1206}.rec .tb.A{background:rgba(242,180,107,.35)}
 .bleg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));column-gap:22px}
 .bleg .hbar{grid-template-columns:96px minmax(0,1fr) 34px;padding:3px 4px;font-size:13.5px}
 .bleg .bar span{background:linear-gradient(90deg,#f2b46b,#ff8a5c)}
@@ -633,16 +639,26 @@ const anc={};
 MSH[k].forEach(([m,p,mir])=>{const sl=slug(m);const t='<title>'+esc(m+': '+fmtN(val[m]||0)+' sets')+'</title>';
 (mir?[-1,1]:[1]).forEach(s=>{const q=mv(p,s);h+='<path data-m="'+sl+'" d="'+smooth(q)+'" fill="'+col(m)+'" stroke="rgba(10,14,20,.55)" stroke-width=".5">'+t+'</path>';
 const c=[q.reduce((a,b)=>a+b[0],0)/q.length,q.reduce((a,b)=>a+b[1],0)/q.length];(anc[m]=anc[m]||{})[s]=c})});
-[-1,1].forEach(side=>{let last=-99;LAB[k].filter(l=>l[1]===side).sort((a,b)=>a[2]-b[2]).forEach(([m,s,y])=>{y=Math.max(y,last+12);last=y;const a=(anc[m]||{})[s]||(anc[m]||{})[1];if(!a)return;
+[-1,1].forEach(side=>{let last=-99;LAB[k].filter(l=>l[1]===side).sort((a,b)=>a[2]-b[2]).forEach(([m,s,y])=>{y=Math.max(y,last+12);last=y;const a=(anc[m]||{})[-s]||(anc[m]||{})[1];if(!a)return;
 const v=val[m]||0,sl=slug(m),tx=side<0?1:199,lx=side<0?CX-36:CX+36,num=v?' '+fmtN(v):'',tw=(m.length+num.length)*4.4+2,ex=side<0?tx+tw:tx-tw,ly=y-2.4;
 h+='<g data-m="'+sl+'" class="lb"><rect x="'+(side<0?tx-1:ex-1)+'" y="'+(y-8)+'" width="'+(tw+2)+'" height="12" fill="transparent"/><path d="M'+ex.toFixed(1)+' '+ly+' L'+lx+' '+ly+' L'+a[0].toFixed(1)+' '+a[1].toFixed(1)+'" fill="none" stroke="rgba(255,255,255,'+(v?'.3':'.13')+')" stroke-width=".45"/><circle cx="'+a[0].toFixed(1)+'" cy="'+a[1].toFixed(1)+'" r=".9" fill="#eef2f6" opacity="'+(v?.9:.3)+'"/>'+
 '<text x="'+tx+'" y="'+y+'" text-anchor="'+(side<0?'start':'end')+'" font-size="8" fill="'+(v?'#eef2f6':'#66727f')+'">'+esc(m)+(v?'<tspan font-weight="700" fill="#f2b46b">'+num+'</tspan>':'')+'</text></g>'})});
 return '<svg viewBox="0 0 200 172" role="img" aria-label="'+(k==='front'?'Front':'Back')+' of the body, sets per muscle">'+h+'<text x="'+CX+'" y="170" text-anchor="middle" fill="#66727f" font-size="6.5" letter-spacing="1.2">'+k.toUpperCase()+'</text></svg>'}
+function bodyRecs(C,val){const ST=mStats(C);const FD=fitFrom(C);const cap=t=>t[0].toUpperCase()+t.slice(1);
+const days=m=>['pull','push','legs'].filter(k=>((FD[k]&&FD[k].length)?FD[k]:FIT[k]).includes(m));
+const when=m=>{const d=days(m);if(!d.length)return '';const k=d.includes(PNEXT)?PNEXT:d[0];return ' on your next '+cap(k)};
+const behind=ST.filter(x=>x.avg&&x.avg>=1&&x.w7<x.avg*.7&&TR[x.tier]<=2).sort((a,b)=>TR[a.tier]-TR[b.tier]||(a.w7/a.avg)-(b.w7/b.avg)).slice(0,3);
+const over=ST.filter(x=>x.avg&&x.avg>=1&&x.w7>x.avg*1.6&&TR[x.tier]>=3).sort((a,b)=>b.w7/b.avg-a.w7/a.avg).slice(0,1);
+const unk=ST.filter(x=>!val[x.m]&&['Calves','Glutes','Quads','Hamstrings','Adductors'].includes(x.m)).map(x=>x.m.toLowerCase());
+const li=behind.map(x=>{const add=Math.max(1,Math.round(x.avg-x.w7));return '<div class="rec"><span class="tb '+x.tier+'">'+x.tier+'</span><div><b>'+esc(x.m)+': add ~'+add+(add===1?' set':' sets')+esc(when(x.m))+'.</b><span class="small">'+fmtN(x.w7)+' this week vs your usual '+fmtN(Math.round(x.avg*10)/10)+'.</span></div></div>'});
+over.forEach(x=>li.push('<div class="rec"><span class="tb '+x.tier+'">'+x.tier+'</span><div><b>'+esc(x.m)+': no need for more.</b><span class="small">'+fmtN(x.w7)+' this week vs your usual '+fmtN(Math.round(x.avg*10)/10)+', and it is '+x.tier+' tier.</span></div></div>'));
+const note=unk.length?'<p class="small" style="margin:8px 0 0">No sets logged for '+esc(unk.join(', '))+'. Leg-day finishers aren\'t logged, so that is unknown, not zero.</p>':'';
+return '<div class="recs"><h3>What to do this week</h3>'+(li.length?li.join(''):'<p class="small" style="margin:0">Everything on your top tiers is at or above your own usual.</p>')+note+'</div>'}
 function bodyCard(el,from,to,C){const val={};MUS.forEach(m=>{const v=vol(m,from,to,C).t;if(v)val[m]=v});
 const rows=Object.entries(val).sort((a,b)=>b[1]-a[1]);const mx=Math.max(1,...rows.map(r=>r[1]));
 const box=$(el);
 box.innerHTML='<div class="bmap"><div class="bfigs"><div class="bfig">'+bodyFig('front',val,mx)+'</div><div class="bfig">'+bodyFig('back',val,mx)+'</div></div>'+
-'<div class="bscale"><span>0</span><i></i><span>'+fmtN(mx)+' sets</span><em>Tap a muscle to find it</em></div>'+
+'<div class="bscale"><span>0</span><i></i><span>'+fmtN(mx)+' sets</span><em>Tap a muscle to find it</em></div>'+(from===0&&to===6?bodyRecs(C,val):'')+
 '</div></div>';
 const root=box.querySelector('.bmap');
 const focus=sl=>{root.classList.toggle('focus',!!sl);root.querySelectorAll('[data-m]').forEach(n=>n.classList.toggle('hi',!!sl&&n.dataset.m===sl))};
@@ -655,7 +671,7 @@ const by={};W.forEach(w=>{(by[w.d]=by[w.d]||[]).push(w)});
 let h=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>'<div class="dh">'+d+'</div>').join('');
 for(let i=0;i<35;i++){const d=new Date(start);d.setDate(start.getDate()+i);const iso=localISO(d);const ws=by[iso]||[];const fut=d>today;
 const k=ws.length?kind(ws[0]):'';const tip=ws.map(w=>w.t+': '+w.x.map(e=>e[0].replace(/\s*\(.*?\)/g,'')).join(', ')).join(' | ');
-h+='<div class="dc'+(k?' k-'+k:'')+(iso===localISO(today)?' td':'')+'" style="'+(fut?'opacity:.35':'')+'" title="'+esc(tip)+'"><span class="n">'+d.getDate()+(d.getDate()===1||i===0?' '+d.toLocaleDateString('en-GB',{month:'short'}):'')+'</span>'+(ws.length?'<span class="t">'+esc(k==='other'||!k?ws[0].t:k[0].toUpperCase()+k.slice(1))+'</span>':'')+'</div>'}
+h+='<div class="dc'+(k?' k-'+k:'')+(iso===localISO(today)?' td':'')+'" style="'+(fut?'opacity:.35':'')+'" title="'+esc(tip)+'"><span class="n">'+d.getDate()+(d.getDate()===1||i===0?' '+d.toLocaleDateString('en-GB',{month:'short'}):'')+'</span>'+(ws.length?'<span class="t">'+esc(k&&k!=='other'?k[0].toUpperCase()+k.slice(1):(/^(morning|afternoon|evening|night) workout/i.test(ws[0].t)?'Extra':ws[0].t))+'</span>':'')+'</div>'}
 $('tCal').innerHTML='<div class="cal">'+h+'</div><p class="small" id="calTip" style="margin:10px 0 0;color:var(--ink);min-height:0"></p><p class="small" style="margin:10px 0 0"><span style="color:var(--acc)">■</span> pull &nbsp; <span style="color:var(--warm)">■</span> push &nbsp; <span style="color:var(--ok)">■</span> legs &nbsp;· tap or hover a day for the exercises</p>';$('tCal').onclick=e=>{const c=e.target.closest('.dc');if(!c)return;$('calTip').textContent=c.title||'Rest day.'}}
 /* ---------- VOLUME REPORT ---------- */
 function renderReport(C){const ST=mStats(C);const S=TIERS[0][1];const cw=coveredWeeks();
