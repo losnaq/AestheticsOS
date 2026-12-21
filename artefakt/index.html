@@ -75,6 +75,11 @@ body.t-calm{--glass:rgba(28,36,48,.42);--line:rgba(255,255,255,.12)}body.t-calm 
 .bscale em{font-style:normal;margin-left:auto}
 .recs{border-top:1px solid var(--line);padding-top:12px}
 .recs h3{font:600 15px "Inter Tight",Inter,sans-serif;margin:0 0 6px}
+.mgrp{margin:8px 0}.mgh{font-size:12.5px;color:var(--mute);margin-bottom:6px}.mgh em{font-style:normal;color:var(--dim)}
+.mchips{display:flex;flex-wrap:wrap;gap:6px}
+.mchip{display:inline-flex;gap:6px;align-items:baseline;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:13px}
+.mchip b{font-weight:600}.mchip i{font-style:normal;color:var(--mute);font-size:12px}
+.mchip.s{border-color:rgba(242,180,107,.55)}
 .rec{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start;padding:7px 0}
 .rec b{font-weight:600;display:block}.rec .small{display:block}
 .rec .tb{font:700 12px "Inter Tight",Inter,sans-serif;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:rgba(255,255,255,.07)}
@@ -647,11 +652,18 @@ return '<svg viewBox="0 0 200 172" role="img" aria-label="'+(k==='front'?'Front'
 function bodyRecs(C,val){const ST=mStats(C);const FD=fitFrom(C);const cap=t=>t[0].toUpperCase()+t.slice(1);
 const days=m=>['pull','push','legs'].filter(k=>((FD[k]&&FD[k].length)?FD[k]:FIT[k]).includes(m));
 const when=m=>{const d=days(m);if(!d.length)return '';const k=d.includes(PNEXT)?PNEXT:d[0];return ' on your next '+cap(k)};
-const due=ST.filter(x=>TR[x.tier]<=2&&x.usual&&x.since!==null&&x.since>=x.usual*(x.tier==='S'?.75:1)).sort((a,b)=>TR[a.tier]-TR[b.tier]||b.due-a.due).slice(0,3);
-const unk=ST.filter(x=>!val[x.m]&&['Calves','Glutes','Quads','Hamstrings','Adductors'].includes(x.m)).map(x=>x.m.toLowerCase());
-const li=due.map(x=>{const n=x.perSess?Math.max(1,Math.round(x.perSess)):null;return '<div class="rec"><span class="tb '+x.tier+'">'+x.tier+'</span><div><b>'+esc(x.m)+': due'+esc(when(x.m))+(n?', your usual ~'+n+(n===1?' set':' sets'):'')+'.</b><span class="small">Last direct work '+x.since+' d ago. You usually go '+x.usual+' d between.</span></div></div>'});
-const note=unk.length?'<p class="small" style="margin:8px 0 0">No sets logged for '+esc(unk.join(', '))+'. Leg-day finishers aren\'t logged, so that is unknown, not zero.</p>':'';
-return '<div class="recs"><h3>What to do this week</h3>'+(li.length?li.join(''):'<p class="small" style="margin:0">Nothing on your top tiers is past its usual gap.</p>')+note+'</div>'}
+const srt=(a,b)=>TR[a.tier]-TR[b.tier]||(b.due??0)-(a.due??0);
+const G={now:[],soon:[],fresh:[],unk:[]};ST.forEach(x=>{if(!x.usual||x.since===null){G.unk.push(x);return}const r=x.since/x.usual;(r>=1||(x.tier==='S'&&r>=.75)?G.now:x.usual-x.since<=1?G.soon:G.fresh).push(x)});
+Object.values(G).forEach(g=>g.sort(srt));
+const chip=x=>'<span class="mchip'+(x.tier==='S'?' s':'')+'" data-m="'+slug(x.m)+'"><b>'+esc(x.m)+'</b>'+(x.since!==null&&x.usual?'<i>'+x.since+'/'+x.usual+' d</i>':'')+'</span>';
+const top=G.now.slice(0,2).map(x=>x.m.toLowerCase());
+const lead=G.now.length?'Due now: '+esc(top.join(' and '))+(G.now.length>2?' and '+(G.now.length-2)+' more':'')+'. Train what fits the day; the rest just keeps its own rhythm.':'Nothing is past its usual gap. Train what fits the day.';
+const grp=(t,sub,g)=>g.length?'<div class="mgrp"><div class="mgh">'+t+' <em>'+sub+'</em></div><div class="mchips">'+g.map(chip).join('')+'</div></div>':'';
+const unkLegs=ST.filter(x=>!val[x.m]&&['Calves','Glutes','Quads','Hamstrings','Adductors'].includes(x.m)).map(x=>x.m.toLowerCase());
+const note=unkLegs.length?'<p class="small" style="margin:8px 0 0">No sets logged for '+esc(unkLegs.join(', '))+' this week. Leg-day finishers aren\'t logged, so that is unknown, not zero.</p>':'';
+return '<div class="recs"><h3>Every muscle in its own rhythm</h3><p class="small" style="margin:0 0 8px;color:var(--ink)">'+lead+'</p>'+
+grp('Due now','past your usual gap','now'in G?G.now:[])+grp('Next 1-2 days','almost there',G.soon)+grp('Recently trained','still recovering by your own rhythm',G.fresh)+grp('No rhythm yet','too little data',G.unk)+
+'<p class="small" style="margin:8px 0 0">Days since direct work / your usual gap. Your usual sets per session stay the guide.</p>'+note+'</div>'}
 function bodyCard(el,from,to,C){const val={};MUS.forEach(m=>{const v=vol(m,from,to,C).t;if(v)val[m]=v});
 const rows=Object.entries(val).sort((a,b)=>b[1]-a[1]);const mx=Math.max(1,...rows.map(r=>r[1]));
 const box=$(el);
