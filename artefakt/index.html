@@ -103,7 +103,7 @@ body.t-calm{--glass:rgba(28,36,48,.42);--line:rgba(255,255,255,.12)}body.t-calm 
 .lc .h{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .lc .h b{font:600 16px "Inter Tight",Inter,sans-serif}.lc .dl{font:600 22px "Inter Tight",Inter,sans-serif;margin:6px 0 2px}
 .lc .dl.up{color:var(--ok)}.lc .dl.dn{color:var(--bad)}
-.lc svg{width:100%;height:90px;display:block;margin-top:8px}
+.lc svg{width:100%;height:auto;display:block;margin-top:8px}
 .rep h3{font:600 13px Inter;color:var(--mute);margin:0 0 8px;text-transform:uppercase;letter-spacing:.06em}
 .rep ul{margin:0;padding-left:18px}.rep li{margin:6px 0;font-size:14.5px}
 .rep .concl li{font-size:15.5px;color:var(--ink)}
@@ -219,7 +219,7 @@ section[data-v]{display:none}section[data-v].on{display:block}
 <section data-v="lifts">
 <div class="top"><div><div class="kick">Anchor compounds · best working set per session</div><h1 id="lHead"><b>Lifts.</b></h1><div class="sub">Only the skeleton is tracked here. Accessories are picked on the day and never programmed.</div></div></div>
 <div class="grid">
-<div class="card s8"><h2>Progress <em>best working set per session · line = load over time</em></h2><div class="lgrid" id="lifts"></div></div>
+<div class="card s8"><h2>Progress <em>dots: kg across, reps up · dashed = your previous best edge · up or right of it is progress</em></h2><div class="lgrid" id="lifts"></div></div>
 <div class="card s4"><h2>Targets you named</h2>
 <div class="row"><span>Smith incline</span><b>60 → 80 kg</b></div>
 <div class="row"><span>Incline DB, 10-12 crisp</span><b>→ 40-45 kg</b></div>
@@ -751,23 +751,55 @@ const LIFTS=[
 ['Good morning / RDL',/good morning|romanian deadlift \(barbell\)|stiff leg/i,''],
 ['Calves',/calf/i,'']];
 function best(sets){return sets.reduce((b,s)=>(s[0]>b[0]||(s[0]===b[0]&&s[1]>b[1]))?s:b,[-1,0])}
-function liftLine(pts,val){const w=300,h=90,p=6;if(pts.length<2)return '<svg viewBox="0 0 300 90"><text x="6" y="50" fill="#66727f" font-size="12">One session so far</text></svg>';
-const t0=+parseD(pts[0].d),t1=+parseD(pts[pts.length-1].d)||t0+1;const vs=pts.map(val);const lo=Math.min(...vs),hi=Math.max(...vs);const sp=(hi-lo)||1;
-const X=d=>p+(t1===t0?.5:(parseD(d)-t0)/(t1-t0))*(w-2*p),Y=v=>h-14-((v-lo)/sp)*(h-28);
-const pl=pts.map(q=>X(q.d).toFixed(1)+','+Y(val(q)).toFixed(1)).join(' ');
-return '<svg viewBox="0 0 300 90" preserveAspectRatio="none"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb8ff" stop-opacity=".35"/><stop offset="1" stop-color="#7fb8ff" stop-opacity="0"/></linearGradient></defs><polygon fill="url(#lg)" points="'+X(pts[0].d)+','+(h-6)+' '+pl+' '+X(pts[pts.length-1].d)+','+(h-6)+'"/><polyline fill="none" stroke="#7fb8ff" stroke-width="2.2" vector-effect="non-scaling-stroke" points="'+pl+'"/>'+pts.map(q=>'<circle cx="'+X(q.d).toFixed(1)+'" cy="'+Y(val(q)).toFixed(1)+'" r="3" fill="#eef2f6" vector-effect="non-scaling-stroke"><title>'+esc(fmtD(q.d)+': '+(q.w?q.w+' kg':'bw')+' × '+q.r)+'</title></circle>').join('')+'</svg>'}
+/* Lifts: compare sets by dominance, not by top kg. A set beats another only if it has at least the same kg AND at least the same reps
+   (one strictly more). A lighter set with more reps is "different load", not a regression. Reps in reserve are not logged: unknown. */
+const kgEq=(a,b)=>Math.abs(a-b)<.01;
+const dom=(a,b)=>(a.w>b.w||kgEq(a.w,b.w))&&a.r>=b.r&&!(kgEq(a.w,b.w)&&a.r===b.r);
+function verdict(pts){const l=pts[pts.length-1],prev=pts.slice(0,-1);
+if(!prev.length)return{k:'first',t:'First session'};
+const same=prev.find(q=>kgEq(q.w,l.w)&&q.r===l.r);
+const beatenBy=prev.filter(q=>dom(q,l)),beats=prev.filter(q=>dom(l,q));
+const atLoad=prev.filter(q=>kgEq(q.w,l.w)||(q.w>l.w&&q.w-l.w<=Math.max(1,l.w*.025)));
+const bestAt=atLoad.length?atLoad.reduce((a,b)=>b.r>a.r?b:a):null;
+if(!same&&!beatenBy.length&&beats.length){
+ if(bestAt&&l.r>bestAt.r)return{k:'up',t:'Rep PR at '+fmtN(l.w)+' kg: '+bestAt.r+' → '+l.r};
+ const heav=Math.max(...prev.map(q=>q.w));
+ if(l.w>heav)return{k:'up',t:'Heaviest yet: '+fmtN(l.w)+' kg × '+l.r};
+ return{k:'up',t:'Beats '+beats.length+' earlier set'+(beats.length>1?'s':'')+' on both kg and reps'};}
+if(same&&!beatenBy.length)return{k:'eq',t:'Matches your best at this load'};
+if(!beatenBy.length){const q=prev[prev.length-1],dw=l.w-q.w,dr=l.r-q.r;return{k:'eq',t:(dw<0?fmtN(-dw)+' kg lighter':fmtN(dw)+' kg heavier')+' and '+(dr>0?dr+' more':(-dr)+' fewer')+(Math.abs(dr)===1?' rep':' reps')+' than '+fmtN(q.w)+'×'+q.r+' ('+fmtD(q.d)+'). A trade, not a step back'}}
+const b=beatenBy.reduce((a,c)=>c.w>a.w?c:a);
+if(bestAt&&bestAt.r>l.r&&dom(bestAt,l))return{k:'dn',t:'Under your best at '+fmtN(l.w)+' kg ('+bestAt.r+' reps, '+fmtD(bestAt.d)+'). Reps in reserve not logged'};
+return{k:'eq',t:'Below '+fmtN(b.w)+'×'+b.r+' from '+fmtD(b.d)+'. Reps in reserve not logged'};}
+function liftLine(pts,val,bw){const w=300,h=120,p=10;if(pts.length<2)return '';
+if(bw){/* bodyweight: reps over time */
+const t0=+parseD(pts[0].d),t1=+parseD(pts[pts.length-1].d)||t0+1;const vs=pts.map(q=>q.r);const lo=Math.min(...vs),hi=Math.max(...vs);const sp=(hi-lo)||1;
+const X=d=>p+(t1===t0?.5:(parseD(d)-t0)/(t1-t0))*(w-2*p),Y=v=>h-18-((v-lo)/sp)*(h-36);
+return '<svg viewBox="0 0 300 '+h+'"><polyline fill="none" stroke="#7fb8ff" stroke-width="2" points="'+pts.map(q=>X(q.d).toFixed(1)+','+Y(q.r).toFixed(1)).join(' ')+'"/>'+pts.map((q,i)=>'<circle cx="'+X(q.d).toFixed(1)+'" cy="'+Y(q.r).toFixed(1)+'" r="'+(i===pts.length-1?4.5:3)+'" fill="'+(i===pts.length-1?'#7fb8ff':'#eef2f6')+'"><title>'+esc(fmtD(q.d)+': bw × '+q.r)+'</title></circle>').join('')+'<text x="'+p+'" y="'+(h-3)+'" fill="#66727f" font-size="10">reps over time</text></svg>'}
+/* load-reps map: x = kg, y = reps. Up and to the right is better. */
+const ws=pts.map(q=>q.w),rs=pts.map(q=>q.r);let wl=Math.min(...ws),wh=Math.max(...ws),rl=Math.min(...rs),rh=Math.max(...rs);
+if(wh===wl){wl-=2.5;wh+=2.5}if(rh===rl){rl-=1;rh+=1}
+const X=v=>p+18+((v-wl)/(wh-wl))*(w-2*p-30),Y=v=>h-24-((v-rl)/(rh-rl))*(h-42);
+const prev=pts.slice(0,-1),front=prev.filter(a=>!prev.some(b=>dom(b,a))).sort((a,b)=>a.w-b.w);
+const n=pts.length,l=pts[n-1];
+let svg='<svg viewBox="0 0 300 '+h+'"><line x1="'+(p+12)+'" y1="'+(h-18)+'" x2="'+(w-p)+'" y2="'+(h-18)+'" stroke="rgba(255,255,255,.12)"/><line x1="'+(p+12)+'" y1="8" x2="'+(p+12)+'" y2="'+(h-18)+'" stroke="rgba(255,255,255,.12)"/>';
+if(front.length){/* staircase: your previous best edge */let d='M'+(p+12)+','+Y(front[0].r).toFixed(1);front.forEach((q,i)=>{d+=(i?' L'+X(q.w).toFixed(1)+','+Y(front[i-1].r).toFixed(1):'')+' L'+X(q.w).toFixed(1)+','+Y(q.r).toFixed(1)});d+=' L'+X(front[front.length-1].w).toFixed(1)+','+(h-18);svg+='<path d="'+d+'" fill="none" stroke="#66727f" stroke-dasharray="3 3"/>'}
+pts.forEach((q,i)=>{const last=i===n-1,op=last?1:.35+.5*(i/(n-1));svg+='<circle cx="'+X(q.w).toFixed(1)+'" cy="'+Y(q.r).toFixed(1)+'" r="'+(last?5:3.2)+'" fill="'+(last?'#7fb8ff':'#eef2f6')+'" fill-opacity="'+op.toFixed(2)+'"><title>'+esc(fmtD(q.d)+': '+fmtN(q.w)+' kg × '+q.r)+'</title></circle>'});
+svg+='<text x="'+Math.min(w-60,X(l.w)+8).toFixed(1)+'" y="'+Math.max(12,Y(l.r)-6).toFixed(1)+'" fill="#7fb8ff" font-size="11">'+esc(fmtN(l.w)+'×'+l.r)+'</text>';
+svg+='<text x="'+(p+14)+'" y="'+(h-4)+'" fill="#66727f" font-size="10">'+esc(fmtN(wl))+' kg</text><text x="'+(w-p)+'" y="'+(h-4)+'" fill="#66727f" font-size="10" text-anchor="end">'+esc(fmtN(wh))+' kg</text><text x="2" y="14" fill="#66727f" font-size="10">'+rh+'</text><text x="2" y="'+(h-20)+'" fill="#66727f" font-size="10">'+rl+'</text></svg>';
+return svg}
 function renderLifts(){
-const asc=[...W].sort((a,b)=>a.d.localeCompare(b.d));let bestGain=null;const singles=[];
+const asc=[...W].sort((a,b)=>a.d.localeCompare(b.d));const ups=[];const singles=[];
 $('lifts').innerHTML=LIFTS.map(([nm,re,unit])=>{
 const all=[];asc.forEach(w=>{w.x.filter(e=>re.test(e[0])).forEach(e=>{const b=best(e[1]);all.push({d:w.d,w:b[0],r:b[1],n:e[0]})})});const lastN=all.length?all[all.length-1].n:'';const pts=[];all.filter(q=>q.n===lastN).forEach(q=>{const o=pts.find(z=>z.d===q.d);if(!o)pts.push(q);else if(q.w>o.w||(q.w===o.w&&q.r>o.r))Object.assign(o,q)});
 if(!pts.length){singles.push('<div class="row"><span>'+esc(nm)+'</span><span class="small">not in the loaded data</span></div>');return ''}
 if(pts.length===1){const q=pts[0];singles.push('<div class="row"><span>'+esc(nm)+'</span><span><b>'+(q.w?esc(q.w)+'×'+esc(q.r):'bw×'+esc(q.r))+'</b> <span class="small">'+esc(fmtD(q.d))+'</span></span></div>');return ''}
-const bw=pts.every(p=>p.w===0);const val=p=>bw?p.r:p.w;const f=pts[0],l=pts[pts.length-1];const dv=val(l)-val(f);
-const days=Math.round((parseD(l.d)-parseD(f.d))/864e5);
-if(pts.length>2&&val(f)>0){const g=dv/val(f);if(!bestGain||g>bestGain.g)bestGain={g,nm,f:val(f),l:val(l),days,bw}}
-return '<div class="lc"><div class="h"><b>'+nm+'</b><span class="small">'+pts.length+(pts.length===1?' session':' sessions')+'</span></div><div class="dl '+(dv>0?'up':dv<0?'dn':'')+'">'+(bw?f.r+' → '+l.r+' reps':fmtN(f.w)+' → '+fmtN(l.w)+' kg')+'</div><div class="small">'+esc(fmtD(f.d))+' to '+esc(fmtD(l.d))+' · now '+(l.w?esc(l.w)+'×'+esc(l.r):'bw×'+esc(l.r))+(unit?' · '+unit:'')+'</div>'+liftLine(pts,val)+'</div>'}).join('');
-{const o=document.getElementById('lSingles');if(o)o.remove()}if(singles.length)$('lifts').insertAdjacentHTML('afterend','<div id="lSingles" style="margin-top:14px"><div class="small" style="margin-bottom:4px">One session so far · a line appears from the second</div>'+singles.join('')+'</div>');
-$('lHead').innerHTML=bestGain&&bestGain.g>0?'<b>'+esc(bestGain.nm)+'</b> <span>'+(bestGain.bw?bestGain.f+' → '+bestGain.l+' reps':fmtN(bestGain.f)+' → '+fmtN(bestGain.l)+' kg')+' in '+bestGain.days+' days.</span>':'<b>Lifts.</b> <span>Best working set per session.</span>';
+const l0=pts[pts.length-1];const bw=l0.w===0;{const tr=pts.filter(q=>(q.w===0)===bw);pts.length=0;pts.push(...tr)}const l=pts[pts.length-1];
+if(pts.length===1){singles.push('<div class="row"><span>'+esc(nm)+'</span><span><b>'+(l.w?esc(l.w)+'×'+esc(l.r):'bw×'+esc(l.r))+'</b> <span class="small">'+esc(fmtD(l.d))+' · first on this track</span></span></div>');return ''}const v=bw?(l.r>Math.max(...pts.slice(0,-1).map(q=>q.r))?{k:'up',t:'Most reps yet'}:(l.r===Math.max(...pts.slice(0,-1).map(q=>q.r))?{k:'eq',t:'Matches your most reps'}:{k:'eq',t:'Best was '+Math.max(...pts.slice(0,-1).map(q=>q.r))+' reps'})):verdict(pts);
+if(v.k==='up'&&(today-parseD(l.d))/864e5<=14)ups.push(nm);
+return '<div class="lc"><div class="h"><b>'+esc(nm)+'</b><span class="small">'+pts.length+' sessions</span></div><div class="dl '+(v.k==='up'?'up':v.k==='dn'?'dn':'')+'">'+(l.w?esc(fmtN(l.w))+' kg × '+esc(l.r):'bw × '+esc(l.r))+'</div><div class="small">'+esc(fmtD(l.d))+' · '+esc(v.t)+(unit?' · '+unit:'')+'</div>'+liftLine(pts,null,bw)+'</div>'}).join('');
+{const o=document.getElementById('lSingles');if(o)o.remove()}if(singles.length)$('lifts').insertAdjacentHTML('afterend','<div id="lSingles" style="margin-top:14px"><div class="small" style="margin-bottom:4px">One session so far · a map appears from the second</div>'+singles.join('')+'</div>');
+$('lHead').innerHTML=ups.length?'<b>'+esc(ups.join(' · '))+'</b> <span>beat'+(ups.length===1?'s':'')+' an earlier set on both kg and reps in the last 14 days.</span>':'<b>Lifts.</b> <span>No lift beat an earlier set on both kg and reps in the last 14 days. Lighter sets with more reps are not counted as a step back.</span>';
 }
 
 /* ---------- PHYSIQUE ---------- */
