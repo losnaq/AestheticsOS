@@ -94,6 +94,7 @@ _Udfyldes, når visionen er afklaret. Hvert krav skal kunne forstås og testes u
 | 2026-12-23 | Mine Hevy-noter vises ved øvelsen på Today og Lifts, og passets note går til partneren og rapporten. Skriver jeg, at tallene er et gæt, sætter de ingen rekord. | Noterne er mine tanker sagt højt under træningen. |
 | 2026-12-23 | Fjernet som junk: rytmelisten under kropsfiguren, kropsfiguren på Volume, "Targets you named". Appendiks på Volume er foldet sammen. | De gentog tal, der stod et andet sted. |
 | 2026-12-23 | Hele Hevy-historikken hentes (op til 200 pas). | Mønstre over måneder kræver mere end de seneste 30. |
+| 2026-12-23 | Kalenderen viser under push, pull og legs de muskelgrupper, jeg faktisk trænede, udledt af øvelserne. En gruppe vises ved mindst ét direkte sæt, eller når den hjalp til i mindst 4 sæt. Flest sæt står øverst. Et pas uden store muskler hedder Arms, når mindst halvdelen af sættene er arme. | Navnet på dagen siger ikke, hvad jeg trænede. |
 | 2026-12-19 | Claude merger selv. Jeg godkender ikke noget i GitHub. | GitHub er dokumentation og backup, så intet går tabt, hvis en samtale løber løbsk. Beslutningerne træffes i samtalen. |
 
 ## Åbne spørgsmål
