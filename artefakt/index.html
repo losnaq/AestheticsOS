@@ -106,6 +106,9 @@ body.t-calm{--glass:rgba(28,36,48,.42);--line:rgba(255,255,255,.12)}body.t-calm 
 .cal .dc{min-height:58px;border-radius:10px;background:rgba(255,255,255,.035);border:1px solid transparent;padding:5px 6px;font-size:11px;line-height:1.25;overflow:hidden}
 .cal .dc .n{color:var(--dim);font-size:10.5px}.cal .dc.td{border-color:var(--acc)}
 .cal .dc .t{display:block;margin-top:3px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.cal .dc .ms{display:block;margin-top:3px}.cal .dc .ms i{display:block;font-style:normal;font-size:10px;line-height:1.35;color:#c3ccd6;white-space:nowrap}
+@media(max-width:640px){.cal{gap:4px;margin:0 -10px}.cal .dc{padding:5px 0 5px 5px}.cal .dc .ms i{letter-spacing:-.01em}}
+@media(max-width:385px){.cal .dc{padding-left:4px}.cal .dc .ms i{font-size:9px;letter-spacing:-.02em}.cal .dc .t{font-size:10px}}
 .cal .dc.k-pull{background:rgba(127,184,255,.18)}.cal .dc.k-push{background:rgba(242,180,107,.2)}.cal .dc.k-legs{background:rgba(127,214,166,.18)}.cal .dc.k-upper,.cal .dc.k-full{background:rgba(200,170,255,.18)}.cal .dc.k-other,.cal .dc.k-extra{background:rgba(255,255,255,.09)}
 .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .lc{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:14px}
@@ -703,13 +706,18 @@ root.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const 
 root.addEventListener('pointerleave',()=>focus(null));
 root.querySelectorAll('svg').forEach(s=>s.addEventListener('click',e=>{if(e.pointerType==='mouse')return;const t=e.target.closest('[data-m]');const cur=root.querySelector('svg .hi');focus(t&&!(cur&&cur.dataset.m===t.dataset.m)?t.dataset.m:null)}))}
 /* ---------- CALENDAR ---------- */
+/* what was actually trained on a day, from the exercises: a group shows when it got a direct set, or when it helped in at least 4 sets (½ each). Most sets first. */
+const DGROUP=[['Chest','Chest',['Upper chest','Chest']],['Back','Back',['Lats','Mid-back']],['Delts','Shoulders',['Front delts','Side delts','Rear delts']],['Biceps','Biceps',['Biceps']],['Triceps','Triceps',['Triceps']],['Quads','Quads',['Quads']],['Hams','Hamstrings',['Hamstrings']],['Glutes','Glutes',['Glutes']],['Calves','Calves',['Calves']],['Adduct.','Adductors',['Adductors']],['Traps','Traps',['Traps']],['Erect.','Erectors',['Erectors']],['Neck','Neck',['Neck']]];
+function dayGroups(ws){return DGROUP.map(([s,n,ms])=>{let dir=0,help=0;ws.forEach(w=>w.x.forEach(e=>{const v=ms.map(m=>hits(e[0])[m]||0);const top=Math.max(...v);if(top===1)dir+=e[1].length;else if(top>0)help+=top*e[1].length}));return {s,n,dir,help}}).filter(g=>g.dir>0||g.help>=2).sort((a,b)=>b.dir+b.help-a.dir-a.help)}
+function dayLabel(k,ws,G){if(k==='extra'){const a=G.filter(g=>g.s==='Biceps'||g.s==='Triceps').reduce((t,g)=>t+g.dir,0),all=G.reduce((t,g)=>t+g.dir,0);return a*2>=all&&a?'Arms':'Extra'}
+if(k==='other')return ws.every(w=>w.x.every(e=>/treadmill|running|walking$|cycling|bike|elliptical|rowing machine/i.test(e[0])))?'Cardio':'Other';return k[0].toUpperCase()+k.slice(1)}
 function renderCal(){const start=new Date(today);const dow=(start.getDay()+6)%7;start.setDate(start.getDate()-dow-28);
 const by={};W.forEach(w=>{(by[w.d]=by[w.d]||[]).push(w)});
 let h=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>'<div class="dh">'+d+'</div>').join('');
 for(let i=0;i<35;i++){const d=new Date(start);d.setDate(start.getDate()+i);const iso=localISO(d);const ws=by[iso]||[];const fut=d>today;
-const k=ws.length?dayType(ws):'';const tip=ws.map(w=>w.t+': '+w.x.map(e=>e[0].replace(/\s*\(.*?\)/g,'')).join(', ')+(w.n?' · “'+w.n+'”':'')).join(' | ');
-h+='<div class="dc'+(k?' k-'+k:'')+(iso===localISO(today)?' td':'')+'" style="'+(fut?'opacity:.35':'')+'" title="'+esc(tip)+'"><span class="n">'+d.getDate()+(d.getDate()===1||i===0?' '+d.toLocaleDateString('en-GB',{month:'short'}):'')+'</span>'+(ws.length?'<span class="t">'+esc(k==='other'?'Other':k[0].toUpperCase()+k.slice(1))+'</span>':'')+'</div>'}
-$('tCal').innerHTML='<div class="cal">'+h+'</div><p class="small" id="calTip" style="margin:10px 0 0;color:var(--ink);min-height:0"></p><p class="small" style="margin:10px 0 0"><span style="color:var(--acc)">■</span> pull &nbsp; <span style="color:var(--warm)">■</span> push &nbsp; <span style="color:var(--ok)">■</span> legs &nbsp;· tap or hover a day for the exercises</p>';$('tCal').onclick=e=>{const c=e.target.closest('.dc');if(!c)return;$('calTip').textContent=c.title||'Rest day.'}}
+const k=ws.length?dayType(ws):'';const G=dayGroups(ws);const mus=G.map(g=>g.n+(g.dir?' '+g.dir+(g.dir===1?' set':' sets'):' helped')).join(', ');const tip=(mus?mus+'\n':'')+ws.map(w=>w.t+': '+w.x.map(e=>e[0].replace(/\s*\(.*?\)/g,'')).join(', ')+(w.n?' · “'+w.n+'”':'')).join(' | ');
+h+='<div class="dc'+(k?' k-'+k:'')+(iso===localISO(today)?' td':'')+'" style="'+(fut?'opacity:.35':'')+'" title="'+esc(tip)+'"><span class="n">'+d.getDate()+(d.getDate()===1||i===0?' '+d.toLocaleDateString('en-GB',{month:'short'}):'')+'</span>'+(ws.length?'<span class="t">'+esc(dayLabel(k,ws,G))+'</span>'+(G.length?'<span class="ms">'+G.slice(0,G.length>6?5:6).map(g=>'<i>'+g.s+'</i>').join('')+(G.length>6?'<i>+'+(G.length-5)+'</i>':'')+'</span>':''):'')+'</div>'}
+$('tCal').innerHTML='<div class="cal">'+h+'</div><p class="small" id="calTip" style="white-space:pre-line;margin:10px 0 0;color:var(--ink);min-height:0"></p><p class="small" style="margin:10px 0 0"><span style="color:var(--acc)">■</span> pull &nbsp; <span style="color:var(--warm)">■</span> push &nbsp; <span style="color:var(--ok)">■</span> legs &nbsp;· tap a day for sets and exercises</p>';$('tCal').onclick=e=>{const c=e.target.closest('.dc');if(!c)return;$('calTip').textContent=c.title||'Rest day.'}}
 /* ---------- VOLUME REPORT ---------- */
 function renderReport(C){const ST=mStats(C);const S=TIERS[0][1];const cw=coveredWeeks();
 const scale=VD/7;const rows=ST.map(x=>({...x,cur:vol(x.m,0,VD-1,C).t,exp:x.avg===null?null:x.avg*scale})).filter(x=>x.cur>0||x.exp);
